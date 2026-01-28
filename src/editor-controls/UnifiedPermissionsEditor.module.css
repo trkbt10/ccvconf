@@ -3,6 +3,7 @@
  *
  * - グリッドベースの統一レイアウト
  * - Permission タイプによる色分け
+ * - ツールの引数タイプに応じた表示制御
  */
 
 .container {
@@ -12,11 +13,11 @@
 }
 
 /* =============================================
-   Header
+   Header (3列: Permission | Tool | Argument | Actions)
    ============================================= */
 .header {
   display: grid;
-  grid-template-columns: 100px 120px 1fr 1fr 32px;
+  grid-template-columns: 100px 140px 1fr 32px;
   gap: var(--space-2);
   padding: 0 var(--space-3);
   font-size: var(--font-size-xs);
@@ -43,7 +44,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 100px 120px 1fr 1fr 32px;
+  grid-template-columns: 100px 140px 1fr 32px;
   gap: var(--space-2);
   align-items: center;
   padding: var(--space-2) var(--space-3);
@@ -74,6 +75,12 @@
   min-width: 0; /* Allow flex shrink */
 }
 
+.cellArgument {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
 .cellActions {
   display: flex;
   justify-content: center;
@@ -83,6 +90,23 @@
 
 .row:hover .cellActions {
   opacity: 1;
+}
+
+/* =============================================
+   No Argument indicator
+   ============================================= */
+.noArg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--list-input-height);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  opacity: 0.5;
 }
 
 /* =============================================
@@ -210,6 +234,15 @@
   }
 
   .cell::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .cellArgument::before {
     content: attr(data-label);
     display: block;
     font-size: var(--font-size-xs);

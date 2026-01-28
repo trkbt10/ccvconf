@@ -48,6 +48,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   text-align: left;
+  text-decoration: none;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all var(--transition-fast);

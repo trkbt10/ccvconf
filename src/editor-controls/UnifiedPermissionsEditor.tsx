@@ -3,14 +3,17 @@
  *
  * allow/ask/deny の3配列をフラット化して単一リストとして編集
  * - フォームと表示で同一レイアウト
- * - 各行: Permission | Tool | Prompt | Path | Actions
+ * - 各行: Permission | Tool | Argument | Actions
+ * - ツールの種類に応じて引数フィールドを表示/非表示
+ *
+ * ドキュメント: https://docs.anthropic.com/en/docs/claude-code/settings
  */
 
 import { useMemo, useCallback } from "react";
 import { X } from "lucide-react";
 import type { PermissionRule } from "@/settings-schema/value-type.ts";
 import { RichSelect, type RichSelectOption } from "./RichSelect";
-import { TOOL_OPTIONS } from "./rich-select-options";
+import { TOOL_OPTIONS, getToolArgumentType, getToolPlaceholder } from "./rich-select-options";
 import {
   flattenPermissions,
   unflattenPermissions,
@@ -41,6 +44,57 @@ const PERMISSION_OPTIONS: readonly RichSelectOption<PermissionType>[] = [
   { value: "allow", label: "Allow", description: "確認なしで許可" },
 ];
 
+/**
+ * ツールの引数フィールドをレンダリング
+ * - none: 「—」を表示（引数なし）
+ * - prompt: promptフィールド
+ * - path: pathフィールド
+ * - optional-prompt: promptフィールド（オプション）
+ */
+function ArgumentField({
+  rule,
+  disabled,
+  onFieldChange,
+}: {
+  rule: FlatPermissionRule;
+  disabled: boolean;
+  onFieldChange: (id: string, field: keyof FlatPermissionRule, value: string) => void;
+}) {
+  const argType = getToolArgumentType(rule.tool);
+  const placeholder = getToolPlaceholder(rule.tool);
+
+  // 引数なしのツール
+  if (argType === "none") {
+    return <span className={styles.noArg}>—</span>;
+  }
+
+  // pathタイプ
+  if (argType === "path") {
+    return (
+      <input
+        type="text"
+        className={styles.input}
+        value={rule.path ?? ""}
+        onChange={(e) => onFieldChange(rule.id, "path", e.target.value)}
+        placeholder={placeholder ?? "./.env, ./secrets/**"}
+        disabled={disabled}
+      />
+    );
+  }
+
+  // promptタイプ または optional-promptタイプ
+  return (
+    <input
+      type="text"
+      className={styles.input}
+      value={rule.prompt ?? ""}
+      onChange={(e) => onFieldChange(rule.id, "prompt", e.target.value)}
+      placeholder={placeholder ?? "npm run *, domain:*"}
+      disabled={disabled}
+    />
+  );
+}
+
 export function UnifiedPermissionsEditor({
   allow,
   ask,
@@ -64,13 +118,38 @@ export function UnifiedPermissionsEditor({
     [onChangeAllow, onChangeAsk, onChangeDeny]
   );
 
+  // ツール変更時の引数クリアロジック
+  const getToolChangeUpdates = useCallback((newTool: string): Partial<Omit<FlatPermissionRule, "id">> => {
+    const argType = getToolArgumentType(newTool);
+    switch (argType) {
+      case "none":
+        // 引数なしのツールに変更された場合は prompt/path をクリア
+        return { tool: newTool, prompt: undefined, path: undefined };
+      case "path":
+        // pathタイプに変更された場合は prompt をクリア
+        return { tool: newTool, prompt: undefined };
+      case "prompt":
+      case "optional-prompt":
+        // promptタイプに変更された場合は path をクリア
+        return { tool: newTool, path: undefined };
+    }
+  }, []);
+
   // フィールド更新
   const handleFieldChange = useCallback(
     (id: string, field: keyof FlatPermissionRule, value: string) => {
+      // ツールが変更された場合、引数タイプに応じて prompt/path をクリア
+      if (field === "tool") {
+        const updates = getToolChangeUpdates(value);
+        const newRules = updateRule(flatRules, id, updates);
+        handleChange(newRules);
+        return;
+      }
+
       const newRules = updateRule(flatRules, id, { [field]: value || undefined });
       handleChange(newRules);
     },
-    [flatRules, handleChange]
+    [flatRules, handleChange, getToolChangeUpdates]
   );
 
   // ルール削除
@@ -100,8 +179,7 @@ export function UnifiedPermissionsEditor({
       <div className={styles.header}>
         <span className={styles.headerCell}>Permission</span>
         <span className={styles.headerCell}>Tool</span>
-        <span className={styles.headerCell}>Prompt</span>
-        <span className={styles.headerCell}>Path</span>
+        <span className={styles.headerCell}>Argument</span>
         <span className={styles.headerActions} />
       </div>
 
@@ -130,25 +208,8 @@ export function UnifiedPermissionsEditor({
                   width="full"
                 />
               </div>
-              <div className={styles.cell}>
-                <input
-                  type="text"
-                  className={styles.input}
-                  value={rule.prompt ?? ""}
-                  onChange={(e) => handleFieldChange(rule.id, "prompt", e.target.value)}
-                  placeholder="npm test, curl *"
-                  disabled={disabled}
-                />
-              </div>
-              <div className={styles.cell}>
-                <input
-                  type="text"
-                  className={styles.input}
-                  value={rule.path ?? ""}
-                  onChange={(e) => handleFieldChange(rule.id, "path", e.target.value)}
-                  placeholder="./.env, ./secrets/**"
-                  disabled={disabled}
-                />
+              <div className={styles.cellArgument}>
+                <ArgumentField rule={rule} disabled={disabled} onFieldChange={handleFieldChange} />
               </div>
               <div className={styles.cellActions}>
                 <button
