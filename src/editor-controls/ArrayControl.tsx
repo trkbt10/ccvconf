@@ -3,6 +3,7 @@
  */
 
 import { useState } from "react";
+import { X } from "lucide-react";
 import type { ArrayValueType } from "@/settings-schema/value-type.ts";
 import styles from "./ArrayControl.module.css";
 
@@ -74,14 +75,7 @@ export function ArrayControl({ id, value, onChange, disabled = false }: ArrayCon
                 disabled={disabled}
                 aria-label={`Remove ${item}`}
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M3.5 3.5L10.5 10.5M3.5 10.5L10.5 3.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <X size={14} />
               </button>
             </li>
           ))}

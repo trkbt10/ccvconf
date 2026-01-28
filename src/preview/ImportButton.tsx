@@ -3,6 +3,7 @@
  */
 
 import { useRef } from "react";
+import { Upload } from "lucide-react";
 import { useSettingsActions } from "@/settings-state/settings-context.tsx";
 import { useActiveScope } from "@/settings-state/use-settings.ts";
 import { parseSettingsFile } from "@/settings-serializer/json-parser.ts";
@@ -38,21 +39,7 @@ export function ImportButton() {
     <>
       <input ref={inputRef} type="file" accept=".json" className={styles.hiddenInput} onChange={handleFileChange} />
       <button type="button" className={styles.importButton} onClick={handleClick}>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M8 10V2M8 2L5 5M8 2L11 5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M2 11V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V11"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <Upload size={16} />
         Import
       </button>
     </>

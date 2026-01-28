@@ -7,6 +7,7 @@
  */
 
 import type { ReactNode } from "react";
+import { X } from "lucide-react";
 import styles from "./TableEditor.module.css";
 
 export type TableColumn<T> = {
@@ -90,7 +91,7 @@ export function TableEditor<T>({
                     disabled={disabled}
                     aria-label="Remove"
                   >
-                    <RemoveIcon />
+                    <X size={14} />
                   </button>
                 </div>
               </div>
@@ -111,13 +112,5 @@ export function TableEditor<T>({
         {addLabel}
       </button>
     </div>
-  );
-}
-
-function RemoveIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M3.5 3.5L10.5 10.5M3.5 10.5L10.5 3.5" strokeLinecap="round" />
-    </svg>
   );
 }

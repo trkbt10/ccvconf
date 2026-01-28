@@ -7,6 +7,7 @@
  */
 
 import { useMemo, useCallback } from "react";
+import { X } from "lucide-react";
 import type { PermissionRule } from "@/settings-schema/value-type.ts";
 import { RichSelect, type RichSelectOption } from "./RichSelect";
 import { TOOL_OPTIONS } from "./rich-select-options";
@@ -157,7 +158,7 @@ export function UnifiedPermissionsEditor({
                   disabled={disabled}
                   aria-label="Remove rule"
                 >
-                  <RemoveIcon />
+                  <X size={14} />
                 </button>
               </div>
             </div>
@@ -175,13 +176,5 @@ export function UnifiedPermissionsEditor({
         + Add Rule
       </button>
     </div>
-  );
-}
-
-function RemoveIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M3.5 3.5L10.5 10.5M3.5 10.5L10.5 3.5" strokeLinecap="round" />
-    </svg>
   );
 }

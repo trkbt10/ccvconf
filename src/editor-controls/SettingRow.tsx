@@ -7,6 +7,7 @@
  */
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import type { SettingDefinition } from "@/settings-schema/setting-definition.ts";
 import type { SettingValueType, EnumValueType } from "@/settings-schema/value-type.ts";
 import { useSettingValue, useSetSettingValue } from "@/settings-state/use-settings.ts";
@@ -89,7 +90,7 @@ export function SettingRow({ definition }: SettingRowProps) {
               <Code size="xs" className={styles.summary}>
                 {formatSummary(settingValue.value, definition.valueType)}
               </Code>
-              <ExpandIcon isExpanded={isExpanded} />
+              <ChevronDown size={14} className={`${styles.expandIcon} ${isExpanded ? styles.rotated : ""}`} />
             </>
           ) : (
             <ValueInput
@@ -157,22 +158,6 @@ function formatSummary(value: unknown, valueType: SettingValueType): string {
     default:
       return "";
   }
-}
-
-function ExpandIcon({ isExpanded }: { isExpanded: boolean }) {
-  return (
-    <svg
-      className={`${styles.expandIcon} ${isExpanded ? styles.rotated : ""}`}
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
 }
 
 type ValueInputProps = {

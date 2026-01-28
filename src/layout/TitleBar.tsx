@@ -3,6 +3,7 @@
  */
 
 import type { ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Heading } from "@/components/typography/index.ts";
 import styles from "./TitleBar.module.css";
 
@@ -38,9 +39,7 @@ export function TitleBar({
             disabled={!canGoBack}
             aria-label="Back"
           >
-            <svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor">
-              <path d="M6.5 1L1.5 6L6.5 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
-            </svg>
+            <ChevronLeft size={14} />
           </button>
           <button
             className={`${styles.navButton} ${!canGoForward ? styles.disabled : ""}`}
@@ -48,9 +47,7 @@ export function TitleBar({
             disabled={!canGoForward}
             aria-label="Forward"
           >
-            <svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor">
-              <path d="M1.5 1L6.5 6L1.5 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
-            </svg>
+            <ChevronRight size={14} />
           </button>
         </div>
         <Heading level={1} size="md" weight="semibold">

@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useMemo, type KeyboardEvent, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import styles from "./RichSelect.module.css";
 
 /**
@@ -31,24 +32,6 @@ type RichSelectProps<T extends string = string> = {
   /** ARIA label for screen readers */
   "aria-label"?: string;
 };
-
-function ChevronIcon({ className }: { className?: string }): ReactNode {
-  return (
-    <svg
-      className={className}
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
-}
 
 function useClickOutside(
   refs: readonly React.RefObject<HTMLElement | null>[],
@@ -271,7 +254,7 @@ export function RichSelect<T extends string = string>({
         <span className={`${styles.triggerLabel} ${!selectedOption ? styles.triggerPlaceholder : ""}`}>
           {selectedOption?.label ?? placeholder}
         </span>
-        <ChevronIcon className={`${styles.triggerChevron} ${isOpen ? styles.chevronOpen : ""}`} />
+        <ChevronDown size={12} className={`${styles.triggerChevron} ${isOpen ? styles.chevronOpen : ""}`} />
       </button>
 
       {isOpen && (

@@ -7,6 +7,7 @@
  */
 
 import { useState } from "react";
+import { Pencil, X } from "lucide-react";
 import type { HookConfig, HookMatcher, HookCommand } from "@/settings-schema/value-type.ts";
 import { GroupedSelect, type OptionGroup } from "./GroupedSelect";
 import { CodeEditor } from "./CodeEditor";
@@ -201,7 +202,7 @@ export function HooksControl({ id, value, onChange, disabled = false }: HooksCon
                       disabled={disabled}
                       aria-label="Edit hook"
                     >
-                      <EditIcon />
+                      <Pencil size={14} />
                     </button>
                   )}
                   <button
@@ -211,7 +212,7 @@ export function HooksControl({ id, value, onChange, disabled = false }: HooksCon
                     disabled={disabled}
                     aria-label="Remove hook"
                   >
-                    <RemoveIcon />
+                    <X size={14} />
                   </button>
                 </div>
               </div>
@@ -294,25 +295,5 @@ export function HooksControl({ id, value, onChange, disabled = false }: HooksCon
         />
       </div>
     </div>
-  );
-}
-
-function EditIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path
-        d="M8.5 2.5L11.5 5.5M1.5 12.5L2.5 9L10 1.5L12.5 4L5 11.5L1.5 12.5Z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function RemoveIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M3.5 3.5L10.5 10.5M3.5 10.5L10.5 3.5" strokeLinecap="round" />
-    </svg>
   );
 }

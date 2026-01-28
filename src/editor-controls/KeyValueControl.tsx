@@ -3,6 +3,7 @@
  */
 
 import { useState } from "react";
+import { X } from "lucide-react";
 import type { KeyValueValueType } from "@/settings-schema/value-type.ts";
 import styles from "./KeyValueControl.module.css";
 
@@ -90,14 +91,7 @@ export function KeyValueControl({ id, value, valueType, onChange, disabled = fal
                 disabled={disabled}
                 aria-label={`Remove ${key}`}
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M3.5 3.5L10.5 10.5M3.5 10.5L10.5 3.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <X size={14} />
               </button>
             </li>
           ))}
