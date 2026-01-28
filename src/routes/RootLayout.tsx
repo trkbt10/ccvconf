@@ -1,23 +1,14 @@
 /**
  * ルートレイアウト - Outlet でページを切り替え、view-transition を適用
+ *
+ * react-router v7 では Link や navigate に viewTransition オプションを指定することで
+ * 自動的に View Transitions API を使用してページ遷移アニメーションが適用される
  */
 
-import { Outlet, useLocation, useNavigation } from "react-router";
-import { useEffect } from "react";
+import { Outlet } from "react-router";
 import styles from "./RootLayout.module.css";
 
 export function RootLayout() {
-  const location = useLocation();
-  const navigation = useNavigation();
-  const isNavigating = navigation.state === "loading";
-
-  useEffect(() => {
-    // ナビゲーション時に view transition をトリガー
-    if (!document.startViewTransition) {
-      return;
-    }
-  }, [location.pathname]);
-
   return (
     <div className={styles.root}>
       <div
@@ -26,11 +17,7 @@ export function RootLayout() {
           viewTransitionName: "page-content",
         }}
       >
-        {isNavigating ? (
-          <div className={styles.loading}>Loading...</div>
-        ) : (
-          <Outlet />
-        )}
+        <Outlet />
       </div>
     </div>
   );
