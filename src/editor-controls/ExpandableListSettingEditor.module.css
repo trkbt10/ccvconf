@@ -24,7 +24,7 @@
   align-items: center;
   width: 100%;
   padding: var(--space-3) var(--space-4);
-  min-height: var(--setting-row-height, 56px);
+  min-height: var(--setting-row-height);
   border: none;
   border-radius: var(--radius-md);
   background: transparent;

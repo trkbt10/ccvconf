@@ -17,3 +17,31 @@
   color: var(--color-text-tertiary);
   font-size: var(--font-size-sm);
 }
+
+/* Permission Rules Section */
+.permissionSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+}
+
+.permissionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.permissionTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.permissionDescription {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}

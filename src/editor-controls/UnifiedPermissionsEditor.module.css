@@ -1,0 +1,225 @@
+/**
+ * UnifiedPermissionsEditor スタイル
+ *
+ * - グリッドベースの統一レイアウト
+ * - Permission タイプによる色分け
+ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* =============================================
+   Header
+   ============================================= */
+.header {
+  display: grid;
+  grid-template-columns: 100px 120px 1fr 1fr 32px;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.headerCell {
+  padding: var(--space-1) 0;
+}
+
+.headerActions {
+  /* spacer for remove button column */
+}
+
+/* =============================================
+   Rule List
+   ============================================= */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 100px 120px 1fr 1fr 32px;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg-item);
+  border-radius: var(--radius-md);
+  border-left: 3px solid transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.row:hover {
+  background-color: var(--color-bg-item-hover);
+}
+
+/* Permission タイプによる色分け */
+.row.deny {
+  border-left-color: var(--color-traffic-red);
+}
+
+.row.ask {
+  border-left-color: var(--color-traffic-yellow);
+}
+
+.row.allow {
+  border-left-color: var(--color-traffic-green);
+}
+
+.cell {
+  min-width: 0; /* Allow flex shrink */
+}
+
+.cellActions {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.row:hover .cellActions {
+  opacity: 1;
+}
+
+/* =============================================
+   Input
+   ============================================= */
+.input {
+  width: 100%;
+  height: var(--list-input-height);
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* =============================================
+   Remove Button
+   ============================================= */
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--color-text-tertiary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.removeButton:hover:not(:disabled) {
+  color: var(--color-traffic-red);
+  background-color: rgba(255, 95, 87, 0.1);
+}
+
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   Add Button
+   ============================================= */
+.addButton {
+  width: 100%;
+  height: var(--list-input-height);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.addButton:hover:not(:disabled) {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background-color: rgba(88, 101, 242, 0.05);
+}
+
+.addButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   Empty State
+   ============================================= */
+.emptyRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-3);
+  background-color: var(--color-bg-item);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+}
+
+.emptyMessage {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* =============================================
+   Responsive
+   ============================================= */
+@media (max-width: 768px) {
+  .header {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .cell::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .cellActions {
+    opacity: 1;
+    justify-content: flex-end;
+  }
+}

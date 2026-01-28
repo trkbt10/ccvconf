@@ -1,0 +1,182 @@
+/**
+ * TableEditor スタイル
+ *
+ * - グリッドベースのテーブルレイアウト
+ * - 行アクセントカラー対応
+ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* =============================================
+   Header
+   ============================================= */
+.header {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.headerCell {
+  padding: var(--space-1) 0;
+}
+
+.headerActions {
+  /* spacer */
+}
+
+/* =============================================
+   Body
+   ============================================= */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg-item);
+  border-radius: var(--radius-md);
+  border-left: 3px solid transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.row:hover {
+  background-color: var(--color-bg-item-hover);
+}
+
+/* アクセントカラー */
+.row.deny {
+  border-left-color: var(--color-traffic-red);
+}
+
+.row.ask {
+  border-left-color: var(--color-traffic-yellow);
+}
+
+.row.allow {
+  border-left-color: var(--color-traffic-green);
+}
+
+.cell {
+  min-width: 0;
+}
+
+.cellActions {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.row:hover .cellActions {
+  opacity: 1;
+}
+
+/* =============================================
+   Remove Button
+   ============================================= */
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--color-text-tertiary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.removeButton:hover:not(:disabled) {
+  color: var(--color-traffic-red);
+  background-color: rgba(255, 95, 87, 0.1);
+}
+
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   Add Button
+   ============================================= */
+.addButton {
+  width: 100%;
+  height: var(--list-input-height);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.addButton:hover:not(:disabled) {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background-color: rgba(88, 101, 242, 0.05);
+}
+
+.addButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   Empty State
+   ============================================= */
+.emptyRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-3);
+  background-color: var(--color-bg-item);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+}
+
+.emptyMessage {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* =============================================
+   Responsive
+   ============================================= */
+@media (max-width: 640px) {
+  .header {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2);
+  }
+
+  .cellActions {
+    opacity: 1;
+    justify-content: flex-end;
+  }
+}

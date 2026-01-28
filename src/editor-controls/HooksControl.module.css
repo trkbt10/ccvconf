@@ -1,123 +1,21 @@
+/**
+ * HooksControl スタイル
+ *
+ * - フックリスト（デフォルト展開）
+ * - 追加フォーム
+ * - コマンドエディタ
+ */
+
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background-color: var(--color-bg-base);
-  border-radius: var(--radius-card-sm);
-}
-
-.matcherRow,
-.hooksRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
 }
 
-.formGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.formLabel {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary);
-}
-
-.select,
-.input {
-  height: var(--control-height-sm);
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-input);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-.input {
-  font-family: var(--font-family-mono);
-}
-
-.textarea {
-  padding: var(--space-2);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-input);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
-  resize: vertical;
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-.select:hover,
-.input:hover,
-.textarea:hover {
-  border-color: var(--color-text-tertiary);
-}
-
-.select:focus,
-.input:focus,
-.textarea:focus {
-  outline: none;
-  border-color: var(--color-border-focus);
-  box-shadow: var(--shadow-focus);
-}
-
-.select:disabled,
-.input:disabled,
-.textarea:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.input::placeholder,
-.textarea::placeholder {
-  color: var(--color-text-disabled);
-}
-
-.addButton {
-  align-self: flex-start;
-  height: var(--control-height-sm);
-  padding: 0 var(--space-4);
-  margin-top: var(--space-2);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
-  background-color: var(--color-accent-primary);
-  border: none;
-  border-radius: var(--button-sm-radius);
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
-}
-
-.addButton:hover:not(:disabled) {
-  background-color: var(--color-accent-primary-hover);
-}
-
-.addButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+/* =============================================
+   Hook List
+   ============================================= */
 .list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -125,32 +23,86 @@
 
 .item {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  background-color: var(--color-bg-base);
-  border-radius: var(--radius-sm);
-}
-
-.hookContent {
-  display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  flex: 1;
-  min-width: 0;
+  padding: var(--space-3);
+  background-color: var(--color-bg-item);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.item:hover {
+  background-color: var(--color-bg-item-hover);
+}
+
+.item.editing {
+  background-color: var(--color-bg-item);
+  border: 1px solid var(--color-accent);
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.item:hover .itemActions {
+  opacity: 1;
+}
+
+.editButton,
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-text-tertiary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.editButton:hover:not(:disabled) {
+  color: var(--color-accent);
+  background-color: rgba(88, 101, 242, 0.1);
+}
+
+.removeButton:hover:not(:disabled) {
+  color: var(--color-traffic-red);
+  background-color: rgba(255, 95, 87, 0.1);
+}
+
+.editButton:disabled,
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .matcherBadge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: var(--space-1) var(--space-2);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   font-family: var(--font-family-mono);
-  color: var(--color-accent-secondary);
-  background-color: rgba(167, 139, 250, 0.15);
+  color: var(--color-accent);
+  background-color: rgba(88, 101, 242, 0.15);
   border-radius: var(--radius-sm);
-  align-self: flex-start;
 }
 
 .hookDetails {
@@ -167,50 +119,124 @@
 }
 
 .hookLabel {
-  color: var(--color-text-tertiary);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
   flex-shrink: 0;
+  min-width: 40px;
 }
 
-.hookGroup code {
+.hookCode {
   font-family: var(--font-family-mono);
   color: var(--color-text-secondary);
   word-break: break-all;
 }
 
-.removeButton {
+.emptyCommands {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* =============================================
+   Edit Form (inline)
+   ============================================= */
+.editForm {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  color: var(--color-text-tertiary);
-  background: none;
-  border: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* =============================================
+   Add Section (simplified)
+   ============================================= */
+.addSection {
+  margin-top: var(--space-2);
+}
+
+.commandsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .commandsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.commandGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.commandLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.cancelButton {
+  height: var(--list-input-height);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
     color var(--transition-fast),
+    border-color var(--transition-fast),
     background-color var(--transition-fast);
-  flex-shrink: 0;
 }
 
-.removeButton:hover:not(:disabled) {
-  color: var(--color-accent-error);
-  background-color: rgba(255, 107, 107, 0.1);
+.cancelButton:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-item-hover);
 }
 
-.removeButton:disabled {
+.saveButton {
+  height: var(--list-input-height);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.saveButton:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.saveButton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* =============================================
+   Empty State
+   ============================================= */
 .empty {
   margin: 0;
-  padding: var(--space-3);
+  padding: var(--space-4);
   font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-muted);
   text-align: center;
-  background-color: var(--color-bg-base);
-  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-item);
+  border-radius: var(--radius-md);
 }

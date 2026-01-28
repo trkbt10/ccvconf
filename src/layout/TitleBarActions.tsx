@@ -59,37 +59,27 @@ export function TitleBarActions({ showPreview, onTogglePreview }: TitleBarAction
     <div className={styles.actions}>
       <input ref={inputRef} type="file" accept=".json" className={styles.hiddenInput} onChange={handleFileChange} />
 
-      <button type="button" className={styles.actionButton} onClick={handleImportClick} title="Import JSON">
+      <button type="button" className={styles.textButton} onClick={handleImportClick}>
         <ImportIcon />
+        <span>Import</span>
       </button>
 
-      <button
-        type="button"
-        className={styles.actionButton}
-        onClick={handleCopy}
-        disabled={isEmpty}
-        title="Copy to clipboard"
-      >
+      <button type="button" className={styles.textButton} onClick={handleExport} disabled={isEmpty}>
+        <DownloadIcon />
+        <span>Export</span>
+      </button>
+
+      <div className={styles.divider} />
+
+      <button type="button" className={styles.actionButton} onClick={handleCopy} disabled={isEmpty} title="Copy">
         <CopyIcon />
       </button>
 
       <button
         type="button"
-        className={styles.actionButton}
-        onClick={handleExport}
-        disabled={isEmpty}
-        title="Download JSON"
-      >
-        <DownloadIcon />
-      </button>
-
-      <div className={styles.divider} />
-
-      <button
-        type="button"
         className={`${styles.actionButton} ${showPreview ? styles.active : ""}`}
         onClick={onTogglePreview}
-        title="Toggle preview"
+        title="Preview"
       >
         <PreviewIcon />
       </button>

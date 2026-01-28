@@ -57,6 +57,15 @@ export type KeyBooleanValueType = {
   readonly keyPlaceholder?: string;
 };
 
+export type CommandObjectValueType = {
+  readonly kind: "command-object";
+  readonly properties: {
+    readonly type: { readonly kind: "enum"; readonly options: readonly string[] };
+    readonly command: { readonly kind: "string" };
+    readonly padding?: { readonly kind: "number"; readonly default?: number };
+  };
+};
+
 export type SettingValueType =
   | StringValueType
   | BooleanValueType
@@ -67,7 +76,8 @@ export type SettingValueType =
   | PermissionRulesValueType
   | HooksValueType
   | KeyValueValueType
-  | KeyBooleanValueType;
+  | KeyBooleanValueType
+  | CommandObjectValueType;
 
 /**
  * 型から実行時の値の型を導出
@@ -92,7 +102,9 @@ export type ValueFromType<T extends SettingValueType> = T extends StringValueTyp
                   ? Record<string, string>
                   : T extends KeyBooleanValueType
                     ? Record<string, boolean>
-                    : never;
+                    : T extends CommandObjectValueType
+                      ? CommandObjectValue
+                      : never;
 
 /**
  * 権限ルールの型
@@ -122,3 +134,12 @@ export type HookConfig = {
 };
 
 export type HooksConfig = HookConfig[];
+
+/**
+ * コマンドオブジェクトの型
+ */
+export type CommandObjectValue = {
+  readonly type: string;
+  readonly command: string;
+  readonly padding?: number;
+};

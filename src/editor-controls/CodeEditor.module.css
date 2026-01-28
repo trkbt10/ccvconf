@@ -1,0 +1,99 @@
+/**
+ * CodeEditor スタイル
+ *
+ * シンタックスハイライト付きコードエディタ
+ * - textarea を前面に配置（入力用）
+ * - ハイライト済み HTML を背面に配置（表示用）
+ */
+
+.container {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.container:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.15);
+}
+
+/* Shared text styling for both layers */
+.highlight,
+.textarea {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  padding: var(--space-2) var(--space-3);
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Highlighted code layer */
+.highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: auto;
+  z-index: 1;
+}
+
+/* Remove shiki's default pre/code styling */
+.highlight :global(pre) {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.highlight :global(code) {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent !important;
+}
+
+.highlight.loading {
+  opacity: 0;
+}
+
+/* Textarea layer */
+.textarea {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: transparent;
+  caret-color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+.textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Selection styling */
+.textarea::selection {
+  background-color: rgba(88, 101, 242, 0.3);
+}

@@ -234,10 +234,6 @@ export const ja: Translations = {
       label: "UI",
       description: "表示・インターフェース設定",
     },
-    advanced: {
-      label: "詳細設定",
-      description: "上級ユーザー向けの詳細設定",
-    },
   },
 
   ui: {

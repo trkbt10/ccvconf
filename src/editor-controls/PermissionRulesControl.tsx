@@ -5,6 +5,8 @@
 import { useState } from "react";
 import type { PermissionRule } from "@/settings-schema/value-type.ts";
 import styles from "./PermissionRulesControl.module.css";
+import { RichSelect } from "./RichSelect";
+import { TOOL_OPTIONS } from "./rich-select-options";
 
 type PermissionRulesControlProps = {
   id: string;
@@ -12,8 +14,6 @@ type PermissionRulesControlProps = {
   onChange: (value: PermissionRule[]) => void;
   disabled?: boolean;
 };
-
-const COMMON_TOOLS = ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "Task"] as const;
 
 export function PermissionRulesControl({ id, value, onChange, disabled = false }: PermissionRulesControlProps) {
   const [tool, setTool] = useState("Bash");
@@ -47,19 +47,7 @@ export function PermissionRulesControl({ id, value, onChange, disabled = false }
       <div className={styles.form}>
         <div className={styles.formRow}>
           <label className={styles.formLabel}>Tool</label>
-          <select
-            id={id}
-            className={styles.select}
-            value={tool}
-            onChange={(e) => setTool(e.target.value)}
-            disabled={disabled}
-          >
-            {COMMON_TOOLS.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
+          <RichSelect id={id} value={tool} options={TOOL_OPTIONS} onChange={setTool} disabled={disabled} />
         </div>
 
         <div className={styles.formRow}>

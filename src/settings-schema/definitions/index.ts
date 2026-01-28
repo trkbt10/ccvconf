@@ -12,7 +12,6 @@ export { attributionSettings } from "./attribution.ts";
 export { mcpSettings } from "./mcp.ts";
 export { uiSettings } from "./ui.ts";
 export { pluginsSettings } from "./plugins.ts";
-export { advancedSettings } from "./advanced.ts";
 
 import { generalSettings } from "./general.ts";
 import { modelSettings } from "./model.ts";
@@ -24,7 +23,6 @@ import { attributionSettings } from "./attribution.ts";
 import { mcpSettings } from "./mcp.ts";
 import { uiSettings } from "./ui.ts";
 import { pluginsSettings } from "./plugins.ts";
-import { advancedSettings } from "./advanced.ts";
 
 /**
  * すべての設定定義を統合
@@ -40,7 +38,6 @@ export const allSettings = {
   ...mcpSettings,
   ...uiSettings,
   ...pluginsSettings,
-  ...advancedSettings,
 } as const;
 
 export type AllSettingKeys = keyof typeof allSettings;

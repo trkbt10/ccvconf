@@ -9,25 +9,27 @@ export const hooksSettings = {
     key: "hooks",
     label: "Hooks",
     description:
-      "ツール実行前後に実行するコマンドを定義します。matcher でツールを指定し、pre/post フックを設定します。",
+      "ツール実行前後に実行するカスタムコマンドを定義します。PreToolUse（実行前）と PostToolUse（実行後）のタイミングで、Bash、Read、Edit などのツールにフックを設定できます。",
     valueType: {
       kind: "hooks",
     },
     category: "hooks",
     scopes: ["user", "project", "local"],
-    example: '[{"matcher": {"tool": "Bash"}, "hooks": {"pre": ["echo pre"], "post": ["echo post"]}}]',
+    example: '{"PreToolUse": {"Bash": "echo \'Running command...\'"}}',
+    docUrl: "https://code.claude.com/docs/en/settings#hook-configuration",
   }),
 
   disableAllHooks: defineSetting({
     key: "disableAllHooks",
     label: "Disable All Hooks",
-    description: "すべてのフックを無効化します",
+    description: "すべてのフックを無効化します。トラブルシューティングやフックの一時的な停止に使用します。",
     valueType: {
       kind: "boolean",
       default: false,
     },
     category: "hooks",
     scopes: ["user", "project", "local"],
-    example: "false",
+    example: "true",
+    docUrl: "https://code.claude.com/docs/en/settings#hook-configuration",
   }),
 } as const;

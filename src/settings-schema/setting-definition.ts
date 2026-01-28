@@ -16,6 +16,8 @@ export type SettingDefinition = {
   readonly example?: string;
   readonly deprecated?: boolean;
   readonly since?: string;
+  /** 公式ドキュメントへのリンク */
+  readonly docUrl?: string;
 };
 
 /**

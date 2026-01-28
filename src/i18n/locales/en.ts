@@ -234,10 +234,6 @@ export const en: Translations = {
       label: "UI",
       description: "Display and interface settings",
     },
-    advanced: {
-      label: "Advanced",
-      description: "Advanced settings for power users",
-    },
   },
 
   ui: {

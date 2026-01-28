@@ -12,8 +12,7 @@ export type SettingCategory =
   | "model"
   | "plugins"
   | "mcp"
-  | "ui"
-  | "advanced";
+  | "ui";
 
 export type CategoryInfo = {
   readonly category: SettingCategory;
@@ -82,12 +81,6 @@ export const CATEGORIES: readonly CategoryInfo[] = [
     label: "UI",
     description: "表示・インターフェース設定",
     order: 9,
-  },
-  {
-    category: "advanced",
-    label: "Advanced",
-    description: "高度な設定",
-    order: 10,
   },
 ] as const;
 

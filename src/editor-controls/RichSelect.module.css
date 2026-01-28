@@ -1,0 +1,158 @@
+/**
+ * RichSelect スタイル
+ *
+ * - ラベル + 説明文の2行形式オプション
+ * - キーボードナビゲーション対応
+ * - アクセシビリティ対応
+ */
+
+/* Container */
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.fullWidth {
+  display: block;
+  width: 100%;
+}
+
+/* Trigger Button */
+.trigger {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 120px;
+  width: 100%;
+  height: var(--list-input-height);
+  padding: 0 var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.trigger:hover:not(:disabled) {
+  border-color: var(--color-text-tertiary);
+}
+
+.trigger:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.15);
+}
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trigger.open {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.15);
+}
+
+.triggerLabel {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.triggerPlaceholder {
+  color: var(--color-text-muted);
+}
+
+.triggerChevron {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.dropdown {
+  position: fixed;
+  z-index: 1000;
+  min-width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: var(--space-1) 0;
+  background-color: var(--color-bg-window);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.dropdown.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Option Item */
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.option:hover:not(.optionDisabled),
+.option.highlighted {
+  background-color: var(--color-bg-item-hover);
+}
+
+.option.selected {
+  background-color: rgba(88, 101, 242, 0.15);
+}
+
+.option.selected.highlighted {
+  background-color: rgba(88, 101, 242, 0.25);
+}
+
+.option.optionDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.optionLabel {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.option.selected .optionLabel {
+  color: var(--color-accent);
+}
+
+.optionDescription {
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family-sans);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}

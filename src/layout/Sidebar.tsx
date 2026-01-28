@@ -24,7 +24,6 @@ const CATEGORY_ICONS: Record<SettingCategory, string> = {
   plugins: "puzzle",
   mcp: "server",
   ui: "monitor",
-  advanced: "wrench",
 };
 
 export function Sidebar({ activeCategory, onCategoryChange }: SidebarProps) {

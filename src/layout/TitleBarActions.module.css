@@ -32,6 +32,32 @@
   cursor: not-allowed;
 }
 
+.textButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 28px;
+  padding: 0 var(--space-3);
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-sans);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.textButton:hover:not(:disabled) {
+  background-color: var(--color-bg-item);
+  color: var(--color-text-primary);
+}
+
+.textButton:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
 .actionButton.active {
   background-color: var(--color-accent);
   color: var(--color-text-primary);

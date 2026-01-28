@@ -9,12 +9,15 @@
 import type { SettingCategory } from "@/settings-schema/category.ts";
 import type { ConfigScope } from "@/settings-schema/config-scope.ts";
 import type { SettingDefinition } from "@/settings-schema/setting-definition.ts";
-import type { SettingValueType } from "@/settings-schema/value-type.ts";
+import type { SettingValueType, PermissionRule } from "@/settings-schema/value-type.ts";
 import { settingsRegistry } from "@/settings-schema/registry.ts";
-import { useTranslations } from "@/i18n/index.ts";
+import { useTranslations, useSettingTranslation } from "@/i18n/index.ts";
+import { useSettingValue, useSetSettingValue } from "@/settings-state/use-settings.ts";
 import { InlineSettingEditor } from "./InlineSettingEditor.tsx";
 import { ListSettingEditor } from "./ListSettingEditor.tsx";
 import { ExpandableListSettingEditor } from "./ExpandableListSettingEditor.tsx";
+import { CommandObjectSettingEditor } from "./CommandObjectSettingEditor.tsx";
+import { UnifiedPermissionsEditor } from "./UnifiedPermissionsEditor.tsx";
 import styles from "./SettingsList.module.css";
 
 type SettingsListProps = {
@@ -32,6 +35,59 @@ export function SettingsList({ category, scope }: SettingsListProps) {
     return (
       <div className={styles.empty}>
         <p>{t.ui.noSettings}</p>
+      </div>
+    );
+  }
+
+  // hooks カテゴリは特別扱い: disableAllHooks を上に、hooks を下に
+  if (category === "hooks") {
+    const disableAllHooks = settingsForScope.find((def) => def.key === "disableAllHooks");
+    const hooksSetting = settingsForScope.find((def) => def.key === "hooks");
+    const otherSettings = settingsForScope.filter((def) => def.key !== "disableAllHooks" && def.key !== "hooks");
+
+    return (
+      <div className={styles.container}>
+        <div className={styles.list}>
+          {/* 全フック無効化フラグを上に */}
+          {disableAllHooks && <SettingEditor definition={disableAllHooks} expandListsByDefault={false} />}
+
+          {/* その他の設定 */}
+          {otherSettings.map((definition) => (
+            <SettingEditor key={definition.key} definition={definition} expandListsByDefault={true} />
+          ))}
+
+          {/* hooks リストを下に（常に展開） */}
+          {hooksSetting && <ListSettingEditor definition={hooksSetting} />}
+        </div>
+      </div>
+    );
+  }
+
+  // permissions カテゴリは特別扱い: allow/ask/deny を統合エディタで表示
+  if (category === "permissions") {
+    const permissionRuleKeys = ["permissions.allow", "permissions.ask", "permissions.deny"];
+    const otherSettings = settingsForScope.filter((def) => !permissionRuleKeys.includes(def.key));
+
+    return (
+      <div className={styles.container}>
+        <div className={styles.list}>
+          {/* defaultMode を上に */}
+          {otherSettings
+            .filter((def) => def.key === "permissions.defaultMode")
+            .map((definition) => (
+              <SettingEditor key={definition.key} definition={definition} expandListsByDefault={false} />
+            ))}
+
+          {/* 統合 Permission Rules エディタ */}
+          <PermissionRulesSection />
+
+          {/* additionalDirectories など他の設定 */}
+          {otherSettings
+            .filter((def) => def.key !== "permissions.defaultMode")
+            .map((definition) => (
+              <SettingEditor key={definition.key} definition={definition} expandListsByDefault={true} />
+            ))}
+        </div>
       </div>
     );
   }
@@ -57,6 +113,10 @@ type SettingEditorProps = {
 };
 
 function SettingEditor({ definition, expandListsByDefault }: SettingEditorProps) {
+  if (isCommandObjectType(definition.valueType)) {
+    return <CommandObjectSettingEditor definition={definition} />;
+  }
+
   if (!isListType(definition.valueType)) {
     return <InlineSettingEditor definition={definition} />;
   }
@@ -80,5 +140,61 @@ function isListType(valueType: SettingValueType): boolean {
     valueType.kind === "key-boolean" ||
     valueType.kind === "permission-rules" ||
     valueType.kind === "array"
+  );
+}
+
+/**
+ * コマンドオブジェクト型かどうかを判定
+ */
+function isCommandObjectType(valueType: SettingValueType): boolean {
+  return valueType.kind === "command-object";
+}
+
+/**
+ * 統合 Permission Rules セクション
+ * allow/ask/deny を単一のリストとして編集
+ */
+function PermissionRulesSection() {
+  const allowValue = useSettingValue("permissions.allow");
+  const askValue = useSettingValue("permissions.ask");
+  const denyValue = useSettingValue("permissions.deny");
+  const { setValue } = useSetSettingValue();
+  const translation = useSettingTranslation("permissions.allow");
+
+  // managed スコープからの値がある場合は disabled
+  const disabled = allowValue.source === "managed" || askValue.source === "managed" || denyValue.source === "managed";
+
+  const allow = Array.isArray(allowValue.value) ? (allowValue.value as PermissionRule[]) : [];
+  const ask = Array.isArray(askValue.value) ? (askValue.value as PermissionRule[]) : [];
+  const deny = Array.isArray(denyValue.value) ? (denyValue.value as PermissionRule[]) : [];
+
+  const handleChangeAllow = (rules: PermissionRule[]) => {
+    setValue("permissions.allow", rules);
+  };
+
+  const handleChangeAsk = (rules: PermissionRule[]) => {
+    setValue("permissions.ask", rules);
+  };
+
+  const handleChangeDeny = (rules: PermissionRule[]) => {
+    setValue("permissions.deny", rules);
+  };
+
+  return (
+    <div className={styles.permissionSection}>
+      <div className={styles.permissionHeader}>
+        <span className={styles.permissionTitle}>Permission Rules</span>
+        <span className={styles.permissionDescription}>{translation.description}</span>
+      </div>
+      <UnifiedPermissionsEditor
+        allow={allow}
+        ask={ask}
+        deny={deny}
+        onChangeAllow={handleChangeAllow}
+        onChangeAsk={handleChangeAsk}
+        onChangeDeny={handleChangeDeny}
+        disabled={disabled}
+      />
+    </div>
   );
 }
