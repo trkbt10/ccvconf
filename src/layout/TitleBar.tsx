@@ -2,6 +2,7 @@
  * macOS 風タイトルバー（信号機ボタン付き）
  */
 
+import { Heading } from "@/components/typography/index.ts";
 import styles from "./TitleBar.module.css";
 
 type TitleBarProps = {
@@ -42,7 +43,9 @@ export function TitleBar({ title, onBack, onForward, canGoBack = false, canGoFor
           </svg>
         </button>
       </div>
-      <h1 className={styles.title}>{title}</h1>
+      <Heading level={1} size="md" weight="semibold">
+        {title}
+      </Heading>
     </div>
   );
 }

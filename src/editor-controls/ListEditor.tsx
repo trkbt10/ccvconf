@@ -1,11 +1,12 @@
 /**
  * 汎用リストエディタコンポーネント
  *
- * - 常にインライン入力フォームを表示（レイアウトシフトなし）
+ * - 全アイテムが編集可能（表示と入力の形状が一致）
  * - アイテムはホバーで削除ボタン表示
+ * - 末尾に追加ボタン
  */
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import styles from "./ListEditor.module.css";
 
 export type ListItem<T> = {
@@ -15,20 +16,18 @@ export type ListItem<T> = {
 
 type ListEditorProps<T> = {
   items: ListItem<T>[];
-  renderItem: (item: T) => ReactNode;
-  renderInlineForm: (onAdd: (item: T) => void) => ReactNode;
-  onAdd: (item: T) => void;
-  onAddEmpty: () => void;
+  renderEditableItem: (item: T, id: string, onChange: (newData: T) => void) => ReactNode;
+  onUpdate: (id: string, newData: T) => void;
+  onAdd: () => void;
   onRemove: (id: string) => void;
   disabled?: boolean;
 };
 
 export function ListEditor<T>({
   items,
-  renderItem,
-  renderInlineForm,
+  renderEditableItem,
+  onUpdate,
   onAdd,
-  onAddEmpty,
   onRemove,
   disabled = false,
 }: ListEditorProps<T>) {
@@ -36,7 +35,9 @@ export function ListEditor<T>({
     <div className={styles.container}>
       {items.map((item) => (
         <div key={item.id} className={styles.item}>
-          <div className={styles.itemContent}>{renderItem(item.data)}</div>
+          <div className={styles.itemContent}>
+            {renderEditableItem(item.data, item.id, (newData) => onUpdate(item.id, newData))}
+          </div>
           {!disabled && (
             <button type="button" className={styles.deleteButton} onClick={() => onRemove(item.id)} aria-label="Delete">
               ×
@@ -45,12 +46,9 @@ export function ListEditor<T>({
         </div>
       ))}
       {!disabled && (
-        <div className={styles.addRow}>
-          <div className={styles.inlineForm}>{renderInlineForm(onAdd)}</div>
-          <button type="button" className={styles.addButton} onClick={onAddEmpty} aria-label="Add">
-            +
-          </button>
-        </div>
+        <button type="button" className={styles.addButton} onClick={onAdd} aria-label="Add">
+          Add item
+        </button>
       )}
     </div>
   );
@@ -69,24 +67,22 @@ type StringListEditorProps = {
 export function StringListEditor({
   items,
   onChange,
-  placeholder = "Add item...",
+  placeholder = "Enter value...",
   disabled = false,
 }: StringListEditorProps) {
-  const [inputValue, setInputValue] = useState("");
-
   const listItems: ListItem<string>[] = items.map((item, index) => ({
     id: String(index),
     data: item,
   }));
 
-  const handleAdd = () => {
-    if (inputValue.trim()) {
-      onChange([...items, inputValue.trim()]);
-      setInputValue("");
-    }
+  const handleUpdate = (id: string, newValue: string) => {
+    const index = parseInt(id, 10);
+    const newItems = [...items];
+    newItems[index] = newValue;
+    onChange(newItems);
   };
 
-  const handleAddEmpty = () => {
+  const handleAdd = () => {
     onChange([...items, ""]);
   };
 
@@ -97,30 +93,21 @@ export function StringListEditor({
     onChange(newItems);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAdd();
-    }
-  };
-
   return (
     <ListEditor
       items={listItems}
-      renderItem={(item) => <span className={styles.stringValue}>{item}</span>}
-      renderInlineForm={() => (
+      renderEditableItem={(item, _id, onItemChange) => (
         <input
           type="text"
           className={styles.input}
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onBlur={handleAdd}
+          value={item}
+          onChange={(e) => onItemChange(e.target.value)}
           placeholder={placeholder}
+          disabled={disabled}
         />
       )}
+      onUpdate={handleUpdate}
       onAdd={handleAdd}
-      onAddEmpty={handleAddEmpty}
       onRemove={handleRemove}
       disabled={disabled}
     />
@@ -147,75 +134,175 @@ export function KeyValueListEditor({
   valuePlaceholder = "Value",
   disabled = false,
 }: KeyValueListEditorProps) {
-  const [keyInput, setKeyInput] = useState("");
-  const [valueInput, setValueInput] = useState("");
-
-  const listItems: ListItem<KeyValueEntry>[] = Object.entries(entries).map(([key, value]) => ({
-    id: key,
+  // Convert to array with stable IDs
+  const listItems: ListItem<KeyValueEntry>[] = Object.entries(entries).map(([key, value], index) => ({
+    id: String(index),
     data: { key, value },
   }));
 
-  const handleAdd = () => {
-    if (keyInput.trim()) {
-      onChange({ ...entries, [keyInput.trim()]: valueInput });
-      setKeyInput("");
-      setValueInput("");
-    }
-  };
+  const handleUpdate = (id: string, newEntry: KeyValueEntry) => {
+    const index = parseInt(id, 10);
+    const entriesArray = Object.entries(entries);
 
-  const handleAddEmpty = () => {
-    // Generate a unique temporary key for empty entry
-    const tempKey = `_new_${Date.now()}`;
-    onChange({ ...entries, [tempKey]: "" });
-  };
-
-  const handleRemove = (id: string) => {
-    const newEntries = { ...entries };
-    delete newEntries[id];
+    const newEntries: Record<string, string> = {};
+    entriesArray.forEach(([k, v], i) => {
+      if (i === index) {
+        newEntries[newEntry.key] = newEntry.value;
+        return;
+      }
+      // Avoid key collision - skip if this key matches the new key
+      if (k === newEntry.key) {
+        return;
+      }
+      newEntries[k] = v;
+    });
     onChange(newEntries);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAdd();
+  const handleAdd = () => {
+    // Find a unique key
+    let counter = 0;
+    let newKey = "";
+    while (newKey === "" || newKey in entries) {
+      newKey = counter === 0 ? "" : `key_${counter}`;
+      counter++;
+    }
+    onChange({ ...entries, [newKey]: "" });
+  };
+
+  const handleRemove = (id: string) => {
+    const index = parseInt(id, 10);
+    const entriesArray = Object.entries(entries);
+    const keyToRemove = entriesArray[index]?.[0];
+    if (keyToRemove !== undefined) {
+      const newEntries = { ...entries };
+      delete newEntries[keyToRemove];
+      onChange(newEntries);
     }
   };
 
   return (
     <ListEditor
       items={listItems}
-      renderItem={(entry) => (
-        <div className={styles.kvRow}>
-          <span className={styles.kvKey}>{entry.key}</span>
-          <span className={styles.kvSep}>=</span>
-          <span className={styles.kvValue}>{entry.value}</span>
-        </div>
-      )}
-      renderInlineForm={() => (
+      renderEditableItem={(entry, _id, onItemChange) => (
         <div className={styles.kvInputRow}>
           <input
             type="text"
             className={styles.kvKeyInput}
-            value={keyInput}
-            onChange={(e) => setKeyInput(e.target.value)}
-            onKeyDown={handleKeyDown}
+            value={entry.key}
+            onChange={(e) => onItemChange({ ...entry, key: e.target.value })}
             placeholder={keyPlaceholder}
+            disabled={disabled}
           />
           <span className={styles.kvSep}>=</span>
           <input
             type="text"
             className={styles.kvValueInput}
-            value={valueInput}
-            onChange={(e) => setValueInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onBlur={handleAdd}
+            value={entry.value}
+            onChange={(e) => onItemChange({ ...entry, value: e.target.value })}
             placeholder={valuePlaceholder}
+            disabled={disabled}
           />
         </div>
       )}
+      onUpdate={handleUpdate}
       onAdd={handleAdd}
-      onAddEmpty={handleAddEmpty}
+      onRemove={handleRemove}
+      disabled={disabled}
+    />
+  );
+}
+
+/**
+ * キー+ブーリアン（プラグイン有効/無効など）用
+ */
+type KeyBooleanEntry = { key: string; value: boolean };
+
+type KeyBooleanListEditorProps = {
+  entries: Record<string, boolean>;
+  onChange: (entries: Record<string, boolean>) => void;
+  keyPlaceholder?: string;
+  disabled?: boolean;
+};
+
+export function KeyBooleanListEditor({
+  entries,
+  onChange,
+  keyPlaceholder = "Key",
+  disabled = false,
+}: KeyBooleanListEditorProps) {
+  const listItems: ListItem<KeyBooleanEntry>[] = Object.entries(entries).map(([key, value], index) => ({
+    id: String(index),
+    data: { key, value },
+  }));
+
+  const handleUpdate = (id: string, newEntry: KeyBooleanEntry) => {
+    const index = parseInt(id, 10);
+    const entriesArray = Object.entries(entries);
+
+    const newEntries: Record<string, boolean> = {};
+    entriesArray.forEach(([k, v], i) => {
+      if (i === index) {
+        newEntries[newEntry.key] = newEntry.value;
+        return;
+      }
+      if (k === newEntry.key) {
+        return;
+      }
+      newEntries[k] = v;
+    });
+    onChange(newEntries);
+  };
+
+  const handleAdd = () => {
+    let counter = 0;
+    let newKey = "";
+    while (newKey === "" || newKey in entries) {
+      newKey = counter === 0 ? "" : `key_${counter}`;
+      counter++;
+    }
+    onChange({ ...entries, [newKey]: true });
+  };
+
+  const handleRemove = (id: string) => {
+    const index = parseInt(id, 10);
+    const entriesArray = Object.entries(entries);
+    const keyToRemove = entriesArray[index]?.[0];
+    if (keyToRemove !== undefined) {
+      const newEntries = { ...entries };
+      delete newEntries[keyToRemove];
+      onChange(newEntries);
+    }
+  };
+
+  return (
+    <ListEditor
+      items={listItems}
+      renderEditableItem={(entry, _id, onItemChange) => (
+        <div className={styles.kvBooleanRow}>
+          <input
+            type="text"
+            className={styles.kvKeyInput}
+            value={entry.key}
+            onChange={(e) => onItemChange({ ...entry, key: e.target.value })}
+            placeholder={keyPlaceholder}
+            disabled={disabled}
+          />
+          <label className={styles.toggleLabel}>
+            <input
+              type="checkbox"
+              className={styles.toggleInput}
+              checked={entry.value}
+              onChange={(e) => onItemChange({ ...entry, value: e.target.checked })}
+              disabled={disabled}
+            />
+            <span className={styles.toggleSwitch} />
+            <span className={styles.toggleText}>{entry.value ? "有効" : "無効"}</span>
+          </label>
+        </div>
+      )}
+      onUpdate={handleUpdate}
+      onAdd={handleAdd}
       onRemove={handleRemove}
       disabled={disabled}
     />
@@ -239,21 +326,19 @@ type PermissionRuleListEditorProps = {
 const COMMON_TOOLS = ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "Task"] as const;
 
 export function PermissionRuleListEditor({ rules, onChange, disabled = false }: PermissionRuleListEditorProps) {
-  const [tool, setTool] = useState("Bash");
-  const [prompt, setPrompt] = useState("");
-
   const listItems: ListItem<PermissionRule>[] = rules.map((rule, index) => ({
     id: String(index),
     data: rule,
   }));
 
-  const handleAdd = () => {
-    onChange([...rules, { tool, ...(prompt.trim() ? { prompt: prompt.trim() } : {}) }]);
-    setTool("Bash");
-    setPrompt("");
+  const handleUpdate = (id: string, newRule: PermissionRule) => {
+    const index = parseInt(id, 10);
+    const newRules = [...rules];
+    newRules[index] = newRule;
+    onChange(newRules);
   };
 
-  const handleAddEmpty = () => {
+  const handleAdd = () => {
     onChange([...rules, { tool: "Bash" }]);
   };
 
@@ -264,25 +349,17 @@ export function PermissionRuleListEditor({ rules, onChange, disabled = false }: 
     onChange(newRules);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAdd();
-    }
-  };
-
   return (
     <ListEditor
       items={listItems}
-      renderItem={(rule) => (
-        <div className={styles.ruleRow}>
-          <span className={styles.ruleTool}>{rule.tool}</span>
-          {rule.prompt && <span className={styles.rulePrompt}>({rule.prompt})</span>}
-        </div>
-      )}
-      renderInlineForm={() => (
+      renderEditableItem={(rule, _id, onItemChange) => (
         <div className={styles.ruleInputRow}>
-          <select className={styles.select} value={tool} onChange={(e) => setTool(e.target.value)}>
+          <select
+            className={styles.select}
+            value={rule.tool}
+            onChange={(e) => onItemChange({ ...rule, tool: e.target.value })}
+            disabled={disabled}
+          >
             {COMMON_TOOLS.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -292,16 +369,15 @@ export function PermissionRuleListEditor({ rules, onChange, disabled = false }: 
           <input
             type="text"
             className={styles.input}
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onBlur={handleAdd}
+            value={rule.prompt ?? ""}
+            onChange={(e) => onItemChange({ ...rule, prompt: e.target.value || undefined })}
             placeholder="pattern (optional)"
+            disabled={disabled}
           />
         </div>
       )}
+      onUpdate={handleUpdate}
       onAdd={handleAdd}
-      onAddEmpty={handleAddEmpty}
       onRemove={handleRemove}
       disabled={disabled}
     />
@@ -330,57 +406,50 @@ type HooksListEditorProps = {
 const HOOK_EVENTS = ["PreToolUse", "PostToolUse", "Stop", "Notification", "SubagentStop"] as const;
 
 export function HooksListEditor({ hooks, onChange, disabled = false }: HooksListEditorProps) {
-  const [matcherType, setMatcherType] = useState<"tool" | "event">("tool");
-  const [matcherValue, setMatcherValue] = useState("Bash");
-  const [preCommand, setPreCommand] = useState("");
-  const [postCommand, setPostCommand] = useState("");
-
   const listItems: ListItem<HookConfig>[] = hooks.map((hook, index) => ({
     id: String(index),
     data: hook,
   }));
 
-  const formatMatcher = (matcher: HookMatcher): string => {
+  const getMatcherType = (matcher: HookMatcher): "tool" | "event" => {
+    if (typeof matcher === "string") {
+      return "event";
+    }
+    return "tool";
+  };
+
+  const getMatcherValue = (matcher: HookMatcher): string => {
     if (typeof matcher === "string") {
       return matcher;
     }
-    return `Tool: ${matcher.tool}`;
+    return matcher.tool;
   };
 
-  const formatCommands = (hook: HookConfig): string => {
-    const parts: string[] = [];
-    if (hook.hooks.pre?.length) {
-      parts.push(`${hook.hooks.pre.length} pre`);
+  const getPreCommand = (hook: HookConfig): string => {
+    const pre = hook.hooks.pre?.[0];
+    if (!pre) {
+      return "";
     }
-    if (hook.hooks.post?.length) {
-      parts.push(`${hook.hooks.post.length} post`);
+    return typeof pre === "string" ? pre : pre.command;
+  };
+
+  const getPostCommand = (hook: HookConfig): string => {
+    const post = hook.hooks.post?.[0];
+    if (!post) {
+      return "";
     }
-    return parts.length > 0 ? parts.join(", ") : "—";
+    return typeof post === "string" ? post : post.command;
+  };
+
+  const handleUpdate = (id: string, newHook: HookConfig) => {
+    const index = parseInt(id, 10);
+    const newHooks = [...hooks];
+    newHooks[index] = newHook;
+    onChange(newHooks);
   };
 
   const handleAdd = () => {
-    if (!preCommand.trim() && !postCommand.trim()) {
-      return;
-    }
-    const matcher: HookMatcher = matcherType === "tool" ? { tool: matcherValue } : matcherValue;
-    const hook: HookConfig = {
-      matcher,
-      hooks: {},
-    };
-    if (preCommand.trim()) {
-      hook.hooks.pre = [preCommand.trim()];
-    }
-    if (postCommand.trim()) {
-      hook.hooks.post = [postCommand.trim()];
-    }
-    onChange([...hooks, hook]);
-    setPreCommand("");
-    setPostCommand("");
-  };
-
-  const handleAddEmpty = () => {
-    const matcher: HookMatcher = matcherType === "tool" ? { tool: matcherValue } : matcherValue;
-    onChange([...hooks, { matcher, hooks: {} }]);
+    onChange([...hooks, { matcher: { tool: "Bash" }, hooks: {} }]);
   };
 
   const handleRemove = (id: string) => {
@@ -390,66 +459,83 @@ export function HooksListEditor({ hooks, onChange, disabled = false }: HooksList
     onChange(newHooks);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      handleAdd();
-    }
-  };
-
   return (
     <ListEditor
       items={listItems}
-      renderItem={(hook) => (
-        <div className={styles.hookRow}>
-          <span className={styles.hookMatcher}>{formatMatcher(hook.matcher)}</span>
-          <span className={styles.hookCommands}>{formatCommands(hook)}</span>
-        </div>
-      )}
-      renderInlineForm={() => (
-        <div className={styles.hookInputForm} onKeyDown={handleKeyDown}>
-          <div className={styles.hookInputRow}>
-            <select
-              className={styles.select}
-              value={matcherType}
-              onChange={(e) => {
-                const type = e.target.value as "tool" | "event";
-                setMatcherType(type);
-                setMatcherValue(type === "tool" ? "Bash" : "PreToolUse");
-              }}
-            >
-              <option value="tool">Tool</option>
-              <option value="event">Event</option>
-            </select>
-            <select className={styles.select} value={matcherValue} onChange={(e) => setMatcherValue(e.target.value)}>
-              {(matcherType === "tool" ? COMMON_TOOLS : HOOK_EVENTS).map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))}
-            </select>
+      renderEditableItem={(hook, _id, onItemChange) => {
+        const matcherType = getMatcherType(hook.matcher);
+        const matcherValue = getMatcherValue(hook.matcher);
+        const preCommand = getPreCommand(hook);
+        const postCommand = getPostCommand(hook);
+
+        const updateMatcher = (type: "tool" | "event", value: string) => {
+          const newMatcher: HookMatcher = type === "tool" ? { tool: value } : value;
+          onItemChange({ ...hook, matcher: newMatcher });
+        };
+
+        const updateCommands = (pre: string, post: string) => {
+          const newHooks: HookConfig["hooks"] = {};
+          if (pre.trim()) {
+            newHooks.pre = [pre.trim()];
+          }
+          if (post.trim()) {
+            newHooks.post = [post.trim()];
+          }
+          onItemChange({ ...hook, hooks: newHooks });
+        };
+
+        return (
+          <div className={styles.hookInputForm}>
+            <div className={styles.hookInputRow}>
+              <select
+                className={styles.select}
+                value={matcherType}
+                onChange={(e) => {
+                  const type = e.target.value as "tool" | "event";
+                  const defaultValue = type === "tool" ? "Bash" : "PreToolUse";
+                  updateMatcher(type, defaultValue);
+                }}
+                disabled={disabled}
+              >
+                <option value="tool">Tool</option>
+                <option value="event">Event</option>
+              </select>
+              <select
+                className={styles.select}
+                value={matcherValue}
+                onChange={(e) => updateMatcher(matcherType, e.target.value)}
+                disabled={disabled}
+              >
+                {(matcherType === "tool" ? COMMON_TOOLS : HOOK_EVENTS).map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={styles.hookInputRow}>
+              <input
+                type="text"
+                className={styles.input}
+                value={preCommand}
+                onChange={(e) => updateCommands(e.target.value, postCommand)}
+                placeholder="pre command"
+                disabled={disabled}
+              />
+              <input
+                type="text"
+                className={styles.input}
+                value={postCommand}
+                onChange={(e) => updateCommands(preCommand, e.target.value)}
+                placeholder="post command"
+                disabled={disabled}
+              />
+            </div>
           </div>
-          <div className={styles.hookInputRow}>
-            <input
-              type="text"
-              className={styles.input}
-              value={preCommand}
-              onChange={(e) => setPreCommand(e.target.value)}
-              placeholder="pre command"
-            />
-            <input
-              type="text"
-              className={styles.input}
-              value={postCommand}
-              onChange={(e) => setPostCommand(e.target.value)}
-              onBlur={handleAdd}
-              placeholder="post command"
-            />
-          </div>
-        </div>
-      )}
+        );
+      }}
+      onUpdate={handleUpdate}
       onAdd={handleAdd}
-      onAddEmpty={handleAddEmpty}
       onRemove={handleRemove}
       disabled={disabled}
     />

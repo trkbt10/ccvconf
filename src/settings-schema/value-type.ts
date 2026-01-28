@@ -52,6 +52,11 @@ export type KeyValueValueType = {
   readonly valuePlaceholder?: string;
 };
 
+export type KeyBooleanValueType = {
+  readonly kind: "key-boolean";
+  readonly keyPlaceholder?: string;
+};
+
 export type SettingValueType =
   | StringValueType
   | BooleanValueType
@@ -61,7 +66,8 @@ export type SettingValueType =
   | ObjectValueType
   | PermissionRulesValueType
   | HooksValueType
-  | KeyValueValueType;
+  | KeyValueValueType
+  | KeyBooleanValueType;
 
 /**
  * 型から実行時の値の型を導出
@@ -84,7 +90,9 @@ export type ValueFromType<T extends SettingValueType> = T extends StringValueTyp
                 ? HooksConfig
                 : T extends KeyValueValueType
                   ? Record<string, string>
-                  : never;
+                  : T extends KeyBooleanValueType
+                    ? Record<string, boolean>
+                    : never;
 
 /**
  * 権限ルールの型

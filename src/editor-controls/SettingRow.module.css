@@ -48,8 +48,6 @@
 }
 
 .title {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   flex-shrink: 0;
 }
@@ -59,7 +57,6 @@
 }
 
 .description {
-  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -68,9 +65,7 @@
 
 /* Key display */
 .key {
-  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
-  font-family: var(--font-family-mono);
 }
 
 /* Right side: control area */
@@ -82,9 +77,7 @@
 }
 
 .summary {
-  font-size: var(--font-size-xs);
   color: var(--color-text-tertiary);
-  font-family: var(--font-family-mono);
 }
 
 /* Expand icon */
@@ -122,20 +115,15 @@
 }
 
 .listTitle {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
 }
 
 .listDescription {
-  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
 .listKey {
-  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
-  font-family: var(--font-family-mono);
   margin-top: var(--space-1);
 }
 

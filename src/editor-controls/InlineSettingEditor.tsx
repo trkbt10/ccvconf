@@ -10,6 +10,7 @@ import type { SettingValueType, EnumValueType } from "@/settings-schema/value-ty
 import { useSettingValue, useSetSettingValue } from "@/settings-state/use-settings.ts";
 import type { SettingsJsonValue } from "@/settings-state/settings-document.ts";
 import { useSettingTranslation } from "@/i18n/index.ts";
+import { Label, Text, Code } from "@/components/typography/index.ts";
 import styles from "./InlineSettingEditor.module.css";
 
 type InlineSettingEditorProps = {
@@ -31,10 +32,16 @@ export function InlineSettingEditor({ definition }: InlineSettingEditorProps) {
     <div className={styles.container}>
       <div className={styles.info}>
         <div className={styles.header}>
-          <span className={styles.title}>{translation.label}</span>
-          <span className={styles.description}>{translation.description}</span>
+          <Label size="sm" weight="medium" className={styles.title}>
+            {translation.label}
+          </Label>
+          <Text size="xs" color="secondary" as="span" className={styles.description}>
+            {translation.description}
+          </Text>
         </div>
-        <span className={styles.key}>{definition.key}</span>
+        <Code size="xs" className={styles.key}>
+          {definition.key}
+        </Code>
       </div>
       <div className={styles.control}>
         <ValueInput

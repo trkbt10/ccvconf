@@ -1,0 +1,237 @@
+/**
+ * Typography コンポーネント共通スタイル
+ */
+
+/* ============================================
+   Heading
+   ============================================ */
+.heading {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+}
+
+/* Heading sizes */
+.heading-xs {
+  font-size: var(--font-size-xs);
+}
+
+.heading-sm {
+  font-size: var(--font-size-sm);
+}
+
+.heading-base {
+  font-size: var(--font-size-base);
+}
+
+.heading-md {
+  font-size: var(--font-size-md);
+}
+
+.heading-lg {
+  font-size: var(--font-size-lg);
+}
+
+.heading-xl {
+  font-size: var(--font-size-xl);
+}
+
+.heading-2xl {
+  font-size: var(--font-size-2xl);
+}
+
+.heading-3xl {
+  font-size: var(--font-size-3xl);
+}
+
+/* ============================================
+   Text
+   ============================================ */
+.text {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+/* Text sizes */
+.text-xs {
+  font-size: var(--font-size-xs);
+}
+
+.text-sm {
+  font-size: var(--font-size-sm);
+}
+
+.text-base {
+  font-size: var(--font-size-base);
+}
+
+.text-md {
+  font-size: var(--font-size-md);
+}
+
+/* Text colors */
+.text-primary {
+  color: var(--color-text-primary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--color-text-tertiary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Label
+   ============================================ */
+.label {
+  display: block;
+  margin: 0;
+  font-family: var(--font-family-sans);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+/* Label sizes */
+.label-xs {
+  font-size: var(--font-size-xs);
+}
+
+.label-sm {
+  font-size: var(--font-size-sm);
+}
+
+.label-base {
+  font-size: var(--font-size-base);
+}
+
+/* ============================================
+   Code
+   ============================================ */
+.code {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  line-height: var(--line-height-normal);
+}
+
+/* Code sizes */
+.code-xs {
+  font-size: var(--font-size-xs);
+}
+
+.code-sm {
+  font-size: var(--font-size-sm);
+}
+
+.code-base {
+  font-size: var(--font-size-base);
+}
+
+/* Code variants */
+.code-inline {
+  display: inline;
+  padding: 0.125em 0.25em;
+  background: var(--color-bg-item);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.code-block {
+  display: block;
+  padding: var(--space-3);
+  background: var(--color-bg-input);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ============================================
+   Badge
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-sans);
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* Badge sizes */
+.badge-xs {
+  font-size: var(--font-size-xs);
+  padding: 2px 6px;
+}
+
+.badge-sm {
+  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-2);
+}
+
+/* Badge variants */
+.badge-default {
+  background: var(--color-bg-item);
+  color: var(--color-text-secondary);
+}
+
+.badge-accent {
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.badge-muted {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+/* ============================================
+   Font Weights (共通)
+   ============================================ */
+.weight-thin {
+  font-weight: var(--font-weight-thin);
+}
+
+.weight-normal {
+  font-weight: var(--font-weight-normal);
+}
+
+.weight-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.weight-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.weight-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+.weight-extrabold {
+  font-weight: var(--font-weight-extrabold);
+}
+
+/* ============================================
+   Utilities
+   ============================================ */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

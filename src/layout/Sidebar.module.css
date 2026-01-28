@@ -24,15 +24,7 @@
 }
 
 .brandName {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
   line-height: 1.2;
-}
-
-.brandSub {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
 }
 
 .nav {

@@ -1,3 +1,11 @@
+/**
+ * InlineSettingEditor スタイル
+ *
+ * - 高コントラストの入力フィールド
+ * - 統一されたサイズとスペーシング
+ * - 明確なフォーカス表示
+ */
+
 /* Container - horizontal layout with left info + right control */
 .container {
   display: flex;
@@ -5,7 +13,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-2) var(--space-3);
-  min-height: calc(var(--input-height) + var(--space-4));
+  min-height: var(--list-item-height, 44px);
   border-radius: var(--radius-md);
   cursor: default;
   transition: background-color var(--transition-fast);
@@ -33,14 +41,11 @@
 }
 
 .title {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   flex-shrink: 0;
 }
 
 .description {
-  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -49,9 +54,7 @@
 
 /* Key display */
 .key {
-  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
-  font-family: var(--font-family-mono);
 }
 
 /* Right side: control area */
@@ -62,24 +65,25 @@
   flex-shrink: 0;
 }
 
-/* Text input */
+/* Text input - improved contrast */
 .textInput {
-  width: 160px;
-  height: var(--input-height);
-  padding: var(--input-padding-y) var(--input-padding-x);
-  font-size: var(--input-font-size);
-  font-family: var(--input-font-family);
+  width: 180px;
+  height: var(--list-input-height, 36px);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-mono);
   color: var(--color-text-primary);
   background-color: var(--color-bg-input);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--input-border-radius);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   outline: none;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   box-sizing: border-box;
 }
 
 .textInput:focus {
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.2);
 }
 
 .textInput:disabled {
@@ -88,27 +92,28 @@
 }
 
 .textInput::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-text-tertiary);
 }
 
 /* Number input */
 .numberInput {
-  width: 100px;
-  height: var(--input-height);
-  padding: var(--input-padding-y) var(--input-padding-x);
-  font-size: var(--input-font-size);
-  font-family: var(--input-font-family);
+  width: 120px;
+  height: var(--list-input-height, 36px);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-mono);
   color: var(--color-text-primary);
   background-color: var(--color-bg-input);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--input-border-radius);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   outline: none;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   box-sizing: border-box;
 }
 
 .numberInput:focus {
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.2);
 }
 
 .numberInput:disabled {
@@ -118,23 +123,24 @@
 
 /* Enum select */
 .enumSelect {
-  min-width: 100px;
-  height: var(--input-height);
-  padding: var(--input-padding-y) var(--input-padding-x);
-  font-size: var(--input-font-size);
-  font-family: var(--input-font-family);
+  min-width: 140px;
+  height: var(--list-input-height, 36px);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-mono);
   color: var(--color-text-primary);
   background-color: var(--color-bg-input);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--input-border-radius);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   outline: none;
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   box-sizing: border-box;
 }
 
 .enumSelect:focus {
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.2);
 }
 
 .enumSelect:disabled {
@@ -142,29 +148,36 @@
   cursor: not-allowed;
 }
 
-/* Switch input */
+/* Switch input - larger, more visible */
 .switch {
   position: relative;
-  width: 36px;
-  height: 20px;
-  background-color: var(--color-bg-item-hover);
-  border: none;
-  border-radius: 10px;
+  width: 44px;
+  height: 24px;
+  background-color: var(--color-bg-item);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
   padding: 0;
 }
 
 .switch:hover {
-  background-color: var(--color-text-muted);
+  border-color: var(--color-text-tertiary);
 }
 
 .switch.switchOn {
   background-color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .switch.switchOn:hover {
   background-color: var(--color-accent-hover, #4752c4);
+  border-color: var(--color-accent-hover, #4752c4);
+}
+
+.switch:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.3);
 }
 
 .switch:disabled {
@@ -176,14 +189,14 @@
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 16px;
-  height: 16px;
-  background-color: white;
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-text-tertiary);
   border-radius: 50%;
-  transition: transform var(--transition-fast);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .switch.switchOn .switchThumb {
-  transform: translateX(16px);
+  transform: translateX(20px);
+  background-color: #fff;
 }

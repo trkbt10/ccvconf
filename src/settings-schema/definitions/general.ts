@@ -5,19 +5,6 @@
 import { defineSetting } from "../setting-definition.ts";
 
 export const generalSettings = {
-  model: defineSetting({
-    key: "model",
-    label: "Model",
-    description: "使用するモデルを指定します",
-    valueType: {
-      kind: "string",
-      placeholder: "claude-sonnet-4-20250514",
-    },
-    category: "general",
-    scopes: ["managed", "user", "project", "local"],
-    example: '"claude-sonnet-4-20250514"',
-  }),
-
   language: defineSetting({
     key: "language",
     label: "Language",
@@ -71,19 +58,6 @@ export const generalSettings = {
     category: "general",
     scopes: ["managed", "user", "project", "local"],
     example: '"stable"',
-  }),
-
-  apiKeyHelper: defineSetting({
-    key: "apiKeyHelper",
-    label: "API Key Helper",
-    description: "認証値を生成するカスタムスクリプトのパス",
-    valueType: {
-      kind: "string",
-      placeholder: "~/.claude/api-key-helper.sh",
-    },
-    category: "general",
-    scopes: ["managed", "user", "project", "local"],
-    example: '"~/.claude/api-key-helper.sh"',
   }),
 
   plansDirectory: defineSetting({

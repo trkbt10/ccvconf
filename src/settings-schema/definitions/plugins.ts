@@ -10,9 +10,8 @@ export const pluginsSettings = {
     label: "Enabled Plugins",
     description: 'プラグインの有効/無効状態（形式: "name@marketplace": true/false）',
     valueType: {
-      kind: "key-value",
+      kind: "key-boolean",
       keyPlaceholder: "plugin@marketplace",
-      valuePlaceholder: "true/false",
     },
     category: "plugins",
     scopes: ["user", "project", "local"],

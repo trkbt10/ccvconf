@@ -5,6 +5,7 @@
 import type { ReactElement } from "react";
 import { getSortedCategories, type SettingCategory } from "@/settings-schema/category.ts";
 import { useCategoryTranslation } from "@/i18n/index.ts";
+import { Heading, Text } from "@/components/typography/index.ts";
 import styles from "./Sidebar.module.css";
 
 type SidebarProps = {
@@ -50,8 +51,12 @@ export function Sidebar({ activeCategory, onCategoryChange }: SidebarProps) {
           </svg>
         </div>
         <div className={styles.brandText}>
-          <span className={styles.brandName}>Claude Code</span>
-          <span className={styles.brandSub}>Settings Editor</span>
+          <Heading level={1} size="md" weight="semibold" as="span" className={styles.brandName}>
+            Claude Code
+          </Heading>
+          <Text size="xs" color="tertiary" as="span">
+            Settings Editor
+          </Text>
         </div>
       </div>
 

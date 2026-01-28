@@ -4,6 +4,7 @@
 
 import type { ReactNode } from "react";
 import type { ConfigScope } from "@/settings-schema/config-scope.ts";
+import { Label, Text, Code, Badge } from "@/components/typography/index.ts";
 import styles from "./ControlWrapper.module.css";
 
 type ControlWrapperProps = {
@@ -30,34 +31,44 @@ export function ControlWrapper({
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
-        <label className={styles.label} htmlFor={settingKey}>
+        <Label size="base" weight="medium" htmlFor={settingKey}>
           {label}
-        </label>
+        </Label>
         <div className={styles.badges}>
-          <span className={`${styles.sourceBadge} ${styles[source]}`}>{source}</span>
+          <Badge size="xs" weight="medium" className={`${styles.sourceBadge} ${styles[source]}`}>
+            {source}
+          </Badge>
           {isOverridden && (
-            <span className={styles.overriddenBadge} title="Overridden by higher priority scope">
+            <Badge size="xs" weight="medium" variant="muted" className={styles.overriddenBadge}>
               overridden
-            </span>
+            </Badge>
           )}
         </div>
       </div>
 
-      <p className={styles.description}>{description}</p>
+      <Text size="sm" color="secondary" as="p" className={styles.description}>
+        {description}
+      </Text>
 
       <div className={styles.control}>{children}</div>
 
       {example && (
         <div className={styles.example}>
-          <span className={styles.exampleLabel}>Example:</span>
-          <code className={styles.exampleCode}>{example}</code>
+          <Text size="xs" color="tertiary" as="span">
+            Example:
+          </Text>
+          <Code size="xs">{example}</Code>
         </div>
       )}
 
-      {error && <p className={styles.error}>{error}</p>}
+      {error && (
+        <Text size="sm" color="primary" as="p" className={styles.error}>
+          {error}
+        </Text>
+      )}
 
       <div className={styles.keyPath}>
-        <code>{settingKey}</code>
+        <Code size="xs">{settingKey}</Code>
       </div>
     </div>
   );

@@ -43,20 +43,37 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* Typography */
-  --font-family-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  /* Typography - Font Family */
+  --font-family-sans: "LINE Seed JP", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
   --font-family-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 
+  /* Typography - Font Size */
   --font-size-xs: 11px;
   --font-size-sm: 13px;
   --font-size-base: 14px;
   --font-size-md: 15px;
   --font-size-lg: 17px;
   --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
 
+  /* Typography - Font Weight (LINE Seed JP: 100, 400, 700, 800) */
+  --font-weight-thin: 100;
   --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
+  --font-weight-medium: 400; /* LINE Seed JP fallback: 400 */
+  --font-weight-semibold: 700; /* LINE Seed JP fallback: 700 */
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Typography - Line Height */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Typography - Letter Spacing */
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.02em;
 
   /* Border Radius */
   --radius-sm: 4px;
@@ -84,4 +101,8 @@
   --input-padding-x: 10px;
   --input-padding-y: 6px;
   --input-border-radius: var(--radius-sm);
+
+  /* List Editor */
+  --list-item-height: 44px;
+  --list-input-height: 36px;
 }

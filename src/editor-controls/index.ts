@@ -7,6 +7,7 @@ export {
   ListEditor,
   StringListEditor,
   KeyValueListEditor,
+  KeyBooleanListEditor,
   PermissionRuleListEditor,
   HooksListEditor,
 } from "./ListEditor.tsx";
@@ -14,6 +15,7 @@ export type { ListItem, HookConfig, HookCommand, HookMatcher } from "./ListEdito
 
 export { InlineSettingEditor } from "./InlineSettingEditor.tsx";
 export { ListSettingEditor } from "./ListSettingEditor.tsx";
+export { ExpandableListSettingEditor } from "./ExpandableListSettingEditor.tsx";
 export { SettingsList } from "./SettingsList.tsx";
 
 // Legacy (unused but kept for reference)

@@ -11,7 +11,7 @@ describe("settingsRegistry", () => {
     const def = settingsRegistry.getByKey("model");
     expect(def).toBeDefined();
     expect(def?.key).toBe("model");
-    expect(def?.category).toBe("general");
+    expect(def?.category).toBe("model");
   });
 
   it("should return undefined for unknown key", () => {

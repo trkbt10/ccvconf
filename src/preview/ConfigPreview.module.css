@@ -17,20 +17,9 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.title {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
-}
-
 .scope {
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
   color: var(--color-accent-primary);
   background-color: rgba(107, 159, 255, 0.15);
-  border-radius: var(--radius-sm);
   text-transform: uppercase;
 }
 
@@ -41,18 +30,10 @@
 }
 
 .code {
-  margin: 0;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   line-height: var(--line-height-relaxed);
-  white-space: pre-wrap;
-  word-break: break-all;
 }
 
 .empty {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
   text-align: center;
 }

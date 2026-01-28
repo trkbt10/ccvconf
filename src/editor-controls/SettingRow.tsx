@@ -12,6 +12,7 @@ import type { SettingValueType, EnumValueType } from "@/settings-schema/value-ty
 import { useSettingValue, useSetSettingValue } from "@/settings-state/use-settings.ts";
 import type { SettingsJsonValue } from "@/settings-state/settings-document.ts";
 import { useSettingTranslation } from "@/i18n/index.ts";
+import { Label, Text, Code } from "@/components/typography/index.ts";
 import {
   StringListEditor,
   KeyValueListEditor,
@@ -44,9 +45,15 @@ export function SettingRow({ definition }: SettingRowProps) {
     return (
       <div className={styles.listContainer}>
         <div className={styles.listHeader}>
-          <span className={styles.listTitle}>{translation.label}</span>
-          <span className={styles.listDescription}>{translation.description}</span>
-          <span className={styles.listKey}>{definition.key}</span>
+          <Label size="sm" weight="medium" className={styles.listTitle}>
+            {translation.label}
+          </Label>
+          <Text size="xs" color="secondary" as="span" className={styles.listDescription}>
+            {translation.description}
+          </Text>
+          <Code size="xs" className={styles.listKey}>
+            {definition.key}
+          </Code>
         </div>
         <div className={styles.listContent}>
           <ComplexEditor
@@ -65,15 +72,23 @@ export function SettingRow({ definition }: SettingRowProps) {
       <div className={styles.row} onClick={isComplexType ? () => setIsExpanded(!isExpanded) : undefined}>
         <div className={styles.info}>
           <div className={styles.header}>
-            <span className={styles.title}>{translation.label}</span>
-            <span className={styles.description}>{translation.description}</span>
+            <Label size="sm" weight="medium" className={styles.title}>
+              {translation.label}
+            </Label>
+            <Text size="xs" color="secondary" as="span" className={styles.description}>
+              {translation.description}
+            </Text>
           </div>
-          <span className={styles.key}>{definition.key}</span>
+          <Code size="xs" className={styles.key}>
+            {definition.key}
+          </Code>
         </div>
         <div className={styles.control}>
           {isComplexType ? (
             <>
-              <span className={styles.summary}>{formatSummary(settingValue.value, definition.valueType)}</span>
+              <Code size="xs" className={styles.summary}>
+                {formatSummary(settingValue.value, definition.valueType)}
+              </Code>
               <ExpandIcon isExpanded={isExpanded} />
             </>
           ) : (
