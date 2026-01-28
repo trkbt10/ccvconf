@@ -1,0 +1,45 @@
+.container {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.copyButton,
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  border-radius: var(--button-md-radius);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.copyButton {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-elevated);
+}
+
+.copyButton:hover:not(:disabled) {
+  background-color: var(--color-bg-hover);
+}
+
+.exportButton {
+  color: var(--color-text-primary);
+  background-color: var(--color-accent-primary);
+}
+
+.exportButton:hover:not(:disabled) {
+  background-color: var(--color-accent-primary-hover);
+}
+
+.copyButton:disabled,
+.exportButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

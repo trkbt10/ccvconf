@@ -1,0 +1,32 @@
+/**
+ * エディタコントロールモジュールのエントリポイント
+ */
+
+// 新しい共通コンポーネント
+export {
+  ListEditor,
+  StringListEditor,
+  KeyValueListEditor,
+  PermissionRuleListEditor,
+  HooksListEditor,
+} from "./ListEditor.tsx";
+export type { ListItem, HookConfig, HookCommand, HookMatcher } from "./ListEditor.tsx";
+
+export { InlineSettingEditor } from "./InlineSettingEditor.tsx";
+export { ListSettingEditor } from "./ListSettingEditor.tsx";
+export { SettingsList } from "./SettingsList.tsx";
+
+// Legacy (unused but kept for reference)
+export { SettingRow } from "./SettingRow.tsx";
+
+// Legacy exports (for backward compatibility)
+export { ControlWrapper } from "./ControlWrapper.tsx";
+export { StringControl } from "./StringControl.tsx";
+export { BooleanControl } from "./BooleanControl.tsx";
+export { NumberControl } from "./NumberControl.tsx";
+export { EnumControl } from "./EnumControl.tsx";
+export { ArrayControl } from "./ArrayControl.tsx";
+export { KeyValueControl } from "./KeyValueControl.tsx";
+export { PermissionRulesControl } from "./PermissionRulesControl.tsx";
+export { HooksControl } from "./HooksControl.tsx";
+export { SettingControl } from "./SettingControl.tsx";

@@ -1,0 +1,87 @@
+/**
+ * デザイントークン
+ *
+ * Ghostty Config を参考にした macOS ネイティブ風デザインシステム
+ */
+
+:root {
+  /* Colors - Background (深いダークテーマ) */
+  --color-bg-app: #1c1c1e;
+  --color-bg-window: #2c2c2e;
+  --color-bg-sidebar: #1c1c1e;
+  --color-bg-content: #2c2c2e;
+  --color-bg-item: #3a3a3c;
+  --color-bg-item-hover: #48484a;
+  --color-bg-item-active: #5865f2;
+  --color-bg-input: #1c1c1e;
+
+  /* Colors - Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.7);
+  --color-text-tertiary: rgba(255, 255, 255, 0.5);
+  --color-text-muted: rgba(255, 255, 255, 0.3);
+
+  /* Colors - Accent */
+  --color-accent: #5865f2;
+  --color-accent-hover: #6b75f5;
+
+  /* Traffic Lights */
+  --color-traffic-red: #ff5f57;
+  --color-traffic-yellow: #febc2e;
+  --color-traffic-green: #28c840;
+
+  /* Colors - Border */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-light: rgba(255, 255, 255, 0.05);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Typography */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-family-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-window: 12px;
+
+  /* Shadows */
+  --shadow-window: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+
+  /* Layout */
+  --sidebar-width: 220px;
+  --titlebar-height: 52px;
+  --window-padding: 0;
+
+  /* Input Controls */
+  --input-height: 32px;
+  --input-font-size: 16px;
+  --input-font-family: var(--font-family-mono);
+  --input-padding-x: 10px;
+  --input-padding-y: 6px;
+  --input-border-radius: var(--radius-sm);
+}

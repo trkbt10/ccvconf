@@ -1,0 +1,71 @@
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--titlebar-height);
+  padding: 0 var(--space-4);
+  background-color: var(--color-bg-content);
+  border-bottom: 1px solid var(--color-border-light);
+  user-select: none;
+}
+
+.trafficLights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: var(--space-2);
+}
+
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.light.red {
+  background-color: var(--color-traffic-red);
+}
+
+.light.yellow {
+  background-color: var(--color-traffic-yellow);
+}
+
+.light.green {
+  background-color: var(--color-traffic-green);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: var(--space-2);
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.navButton:hover:not(.disabled) {
+  background-color: var(--color-bg-item);
+}
+
+.navButton.disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}

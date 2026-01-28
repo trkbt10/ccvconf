@@ -1,0 +1,23 @@
+.hiddenInput {
+  display: none;
+}
+
+.importButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-elevated);
+  border: none;
+  border-radius: var(--button-md-radius);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.importButton:hover {
+  background-color: var(--color-bg-hover);
+}

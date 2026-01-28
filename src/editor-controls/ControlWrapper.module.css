@@ -1,0 +1,118 @@
+.wrapper {
+  padding: var(--space-4);
+  border-radius: var(--radius-card-sm);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.badges {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sourceBadge {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.sourceBadge.default {
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-tertiary);
+}
+
+.sourceBadge.managed {
+  background-color: rgba(167, 139, 250, 0.2);
+  color: var(--color-accent-secondary);
+}
+
+.sourceBadge.user {
+  background-color: rgba(107, 159, 255, 0.2);
+  color: var(--color-accent-primary);
+}
+
+.sourceBadge.project {
+  background-color: rgba(74, 222, 128, 0.2);
+  color: var(--color-accent-success);
+}
+
+.sourceBadge.local {
+  background-color: rgba(251, 191, 36, 0.2);
+  color: var(--color-accent-warning);
+}
+
+.overriddenBadge {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 107, 107, 0.2);
+  color: var(--color-accent-error);
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+.control {
+  margin-bottom: var(--space-3);
+}
+
+.example {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.exampleLabel {
+  color: var(--color-text-tertiary);
+}
+
+.exampleCode {
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-bg-base);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-secondary);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-accent-error);
+  background-color: rgba(255, 107, 107, 0.1);
+  border-radius: var(--radius-sm);
+}
+
+.keyPath {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.keyPath code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
