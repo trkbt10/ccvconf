@@ -2,11 +2,12 @@
  * Ghostty Config 風サイドバー
  */
 
-import type { ReactElement } from "react";
+import { useState, useRef, type ReactElement } from "react";
 import { Settings, Cpu, Shield, Terminal, Link2, Box, Tag, Puzzle, Server, Monitor, ExternalLink } from "lucide-react";
 import { getSortedCategories, type SettingCategory } from "@/settings-schema/category.ts";
 import { useCategoryTranslation } from "@/i18n/index.ts";
 import { Heading, Text } from "@/components/typography/index.ts";
+import { AppSettingsPopover } from "@/app-settings/index.ts";
 import styles from "./Sidebar.module.css";
 
 type SidebarProps = {
@@ -29,6 +30,16 @@ const CATEGORY_ICONS: Record<SettingCategory, ReactElement> = {
 
 export function Sidebar({ activeCategory, onCategoryChange }: SidebarProps) {
   const categories = getSortedCategories();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleSettingsClick = () => {
+    setIsSettingsOpen((prev) => !prev);
+  };
+
+  const handleSettingsClose = () => {
+    setIsSettingsOpen(false);
+  };
 
   return (
     <aside className={styles.sidebar}>
@@ -82,6 +93,16 @@ export function Sidebar({ activeCategory, onCategoryChange }: SidebarProps) {
           <ExternalLink size={16} />
           <span>Documentation</span>
         </a>
+        <button
+          ref={settingsButtonRef}
+          className={styles.settingsButton}
+          onClick={handleSettingsClick}
+          aria-label="App Settings"
+          aria-expanded={isSettingsOpen}
+        >
+          <Settings size={16} />
+        </button>
+        <AppSettingsPopover isOpen={isSettingsOpen} onClose={handleSettingsClose} triggerRef={settingsButtonRef} />
       </div>
     </aside>
   );

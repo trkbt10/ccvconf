@@ -2,22 +2,12 @@
  * i18n Context
  */
 
-import { createContext, useState, useCallback, useMemo, type ReactNode } from "react";
+import { createContext, useMemo, type ReactNode } from "react";
 import type { Locale, Translations } from "./types.ts";
 import { en, ja } from "./locales/index.ts";
+import { useAppSettings } from "@/app-settings/index.ts";
 
 const locales: Record<Locale, Translations> = { en, ja };
-
-function detectLocale(): Locale {
-  if (typeof navigator === "undefined") {
-    return "en";
-  }
-  const lang = navigator.language.split("-")[0];
-  if (lang === "ja") {
-    return "ja";
-  }
-  return "en";
-}
 
 export type I18nContextValue = {
   locale: Locale;
@@ -29,23 +19,18 @@ export const I18nContext = createContext<I18nContextValue | null>(null);
 
 type I18nProviderProps = {
   children: ReactNode;
-  defaultLocale?: Locale;
 };
 
-export function I18nProvider({ children, defaultLocale }: I18nProviderProps) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale ?? detectLocale());
-
-  const setLocale = useCallback((newLocale: Locale) => {
-    setLocaleState(newLocale);
-  }, []);
+export function I18nProvider({ children }: I18nProviderProps) {
+  const appSettings = useAppSettings();
 
   const value = useMemo(
     (): I18nContextValue => ({
-      locale,
-      setLocale,
-      t: locales[locale],
+      locale: appSettings.locale,
+      setLocale: appSettings.setLocale,
+      t: locales[appSettings.locale],
     }),
-    [locale, setLocale]
+    [appSettings.locale, appSettings.setLocale]
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

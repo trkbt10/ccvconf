@@ -10,6 +10,7 @@ import type { SettingCategory } from "@/settings-schema/category.ts";
 import type { ConfigScope } from "@/settings-schema/config-scope.ts";
 import type { SettingDefinition } from "@/settings-schema/setting-definition.ts";
 import type { SettingValueType, PermissionRule } from "@/settings-schema/value-type.ts";
+import { parsePermissionRules, serializePermissionRules } from "@/settings-serializer/permission-parser.ts";
 import { settingsRegistry } from "@/settings-schema/registry.ts";
 import { useTranslations, useSettingTranslation } from "@/i18n/index.ts";
 import { useSettingValue, useSetSettingValue } from "@/settings-state/use-settings.ts";
@@ -164,20 +165,22 @@ function PermissionRulesSection() {
   // managed スコープからの値がある場合は disabled
   const disabled = allowValue.source === "managed" || askValue.source === "managed" || denyValue.source === "managed";
 
-  const allow = Array.isArray(allowValue.value) ? (allowValue.value as PermissionRule[]) : [];
-  const ask = Array.isArray(askValue.value) ? (askValue.value as PermissionRule[]) : [];
-  const deny = Array.isArray(denyValue.value) ? (denyValue.value as PermissionRule[]) : [];
+  // 文字列配列を PermissionRule 配列にパース（Claude Code の設定ファイル形式に対応）
+  const allow = parsePermissionRules(allowValue.value);
+  const ask = parsePermissionRules(askValue.value);
+  const deny = parsePermissionRules(denyValue.value);
 
   const handleChangeAllow = (rules: PermissionRule[]) => {
-    setValue("permissions.allow", rules);
+    // PermissionRule 配列を文字列配列にシリアライズして保存
+    setValue("permissions.allow", serializePermissionRules(rules));
   };
 
   const handleChangeAsk = (rules: PermissionRule[]) => {
-    setValue("permissions.ask", rules);
+    setValue("permissions.ask", serializePermissionRules(rules));
   };
 
   const handleChangeDeny = (rules: PermissionRule[]) => {
-    setValue("permissions.deny", rules);
+    setValue("permissions.deny", serializePermissionRules(rules));
   };
 
   return (
