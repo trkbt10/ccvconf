@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { SettingsProvider, useSettingsActions, useSettingsContext } from "@/settings-state/settings-context";
 import type { SettingsJsonValue } from "@/settings-state/settings-document";
 import { I18nProvider } from "@/i18n/index";
+import { AppSettingsProvider } from "@/app-settings/index";
 import { InlineSettingEditor } from "./InlineSettingEditor";
 import type { SettingDefinition } from "@/settings-schema/setting-definition";
 
@@ -18,9 +19,11 @@ const languageDefinition: SettingDefinition = {
 
 function TestWrapper({ children }: { children: React.ReactNode }) {
   return (
-    <I18nProvider>
-      <SettingsProvider>{children}</SettingsProvider>
-    </I18nProvider>
+    <AppSettingsProvider>
+      <I18nProvider>
+        <SettingsProvider>{children}</SettingsProvider>
+      </I18nProvider>
+    </AppSettingsProvider>
   );
 }
 

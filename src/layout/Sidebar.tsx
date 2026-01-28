@@ -3,6 +3,7 @@
  */
 
 import { useState, useRef, type ReactElement } from "react";
+import { Link } from "react-router";
 import { Settings, Cpu, Shield, Terminal, Link2, Box, Tag, Puzzle, Server, Monitor, ExternalLink } from "lucide-react";
 import { getSortedCategories, type SettingCategory } from "@/settings-schema/category.ts";
 import { useCategoryTranslation } from "@/i18n/index.ts";
@@ -12,7 +13,6 @@ import styles from "./Sidebar.module.css";
 
 type SidebarProps = {
   activeCategory: SettingCategory;
-  onCategoryChange: (category: SettingCategory) => void;
 };
 
 const CATEGORY_ICONS: Record<SettingCategory, ReactElement> = {
@@ -28,7 +28,7 @@ const CATEGORY_ICONS: Record<SettingCategory, ReactElement> = {
   ui: <Monitor size={18} />,
 };
 
-export function Sidebar({ activeCategory, onCategoryChange }: SidebarProps) {
+export function Sidebar({ activeCategory }: SidebarProps) {
   const categories = getSortedCategories();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
@@ -78,7 +78,6 @@ export function Sidebar({ activeCategory, onCategoryChange }: SidebarProps) {
             category={cat.category}
             icon={CATEGORY_ICONS[cat.category]}
             isActive={activeCategory === cat.category}
-            onClick={() => onCategoryChange(cat.category)}
           />
         ))}
       </nav>
@@ -112,16 +111,15 @@ type CategoryNavItemProps = {
   category: SettingCategory;
   icon: ReactElement;
   isActive: boolean;
-  onClick: () => void;
 };
 
-function CategoryNavItem({ category, icon, isActive, onClick }: CategoryNavItemProps) {
+function CategoryNavItem({ category, icon, isActive }: CategoryNavItemProps) {
   const translation = useCategoryTranslation(category);
 
   return (
-    <button className={`${styles.navItem} ${isActive ? styles.active : ""}`} onClick={onClick}>
+    <Link to={`/${category}`} viewTransition className={`${styles.navItem} ${isActive ? styles.active : ""}`}>
       {icon}
       <span>{translation.label}</span>
-    </button>
+    </Link>
   );
 }

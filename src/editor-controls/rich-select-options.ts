@@ -12,17 +12,14 @@ export const TOOL_OPTIONS: readonly RichSelectOption[] = [
   { value: "Edit", label: "Edit", description: "ファイルを部分編集" },
   { value: "Glob", label: "Glob", description: "パターンでファイルを検索" },
   { value: "Grep", label: "Grep", description: "ファイル内容を検索" },
-  {
-    value: "WebFetch",
-    label: "WebFetch",
-    description: "Webページを取得",
-  },
-  {
-    value: "WebSearch",
-    label: "WebSearch",
-    description: "Web検索を実行",
-  },
+  { value: "WebFetch", label: "WebFetch", description: "Webページを取得" },
+  { value: "WebSearch", label: "WebSearch", description: "Web検索を実行" },
   { value: "Task", label: "Task", description: "サブタスクを管理" },
+  { value: "Skill", label: "Skill", description: "スキルを実行" },
+  { value: "NotebookRead", label: "NotebookRead", description: "Jupyterノートブックを読み取る" },
+  { value: "NotebookEdit", label: "NotebookEdit", description: "Jupyterノートブックを編集" },
+  { value: "AskUserQuestion", label: "AskUserQuestion", description: "ユーザーに質問" },
+  { value: "mcp__*", label: "MCP (all)", description: "全てのMCPツール" },
 ] as const;
 
 /**

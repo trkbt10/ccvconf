@@ -128,7 +128,11 @@ describe("permission-parser", () => {
 
   describe("serializePermissionRules", () => {
     it("serializes array of rules", () => {
-      const input = [{ tool: "Bash", prompt: "npm run lint" }, { tool: "Read", path: "./.env" }, { tool: "mcp__tools" }];
+      const input = [
+        { tool: "Bash", prompt: "npm run lint" },
+        { tool: "Read", path: "./.env" },
+        { tool: "mcp__tools" },
+      ];
       expect(serializePermissionRules(input)).toEqual(["Bash(npm run lint)", "Read(./.env)", "mcp__tools"]);
     });
   });
@@ -159,12 +163,7 @@ describe("permission-parser", () => {
     });
 
     it("parses allow array with colons correctly", () => {
-      const allow = [
-        "mcp__typescript-tools",
-        "Bash(ls:*)",
-        "Bash(cat:*)",
-        "WebFetch(domain:github.com)",
-      ];
+      const allow = ["mcp__typescript-tools", "Bash(ls:*)", "Bash(cat:*)", "WebFetch(domain:github.com)"];
 
       const parsed = parsePermissionRules(allow);
 

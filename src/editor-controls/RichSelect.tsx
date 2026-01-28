@@ -80,8 +80,18 @@ export function RichSelect<T extends string = string>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLUListElement>(null);
 
-  // Find selected option for display
-  const selectedOption = useMemo(() => options.find((opt) => opt.value === value), [options, value]);
+  // Find selected option for display, or create a fallback for unknown values
+  const selectedOption = useMemo(() => {
+    const found = options.find((opt) => opt.value === value);
+    if (found) {
+      return found;
+    }
+    // For unknown values, display the value itself as the label
+    if (value) {
+      return { value, label: value, description: undefined } as RichSelectOption<T>;
+    }
+    return undefined;
+  }, [options, value]);
 
   // Get only enabled options for keyboard navigation
   const enabledIndices = useMemo(

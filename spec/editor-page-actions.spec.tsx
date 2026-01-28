@@ -1,33 +1,45 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { EditorPage } from "@/pages/editor/EditorPage";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { SettingsPage } from "@/pages/settings/SettingsPage";
 import { I18nProvider } from "@/i18n/index";
+import { AppSettingsProvider } from "@/app-settings/index";
 
-function renderWithProviders(ui: React.ReactElement) {
-  return render(<I18nProvider>{ui}</I18nProvider>);
+function renderWithProviders(initialPath = "/general") {
+  return render(
+    <AppSettingsProvider>
+      <I18nProvider>
+        <MemoryRouter initialEntries={[initialPath]}>
+          <Routes>
+            <Route path="/:category" element={<SettingsPage />} />
+          </Routes>
+        </MemoryRouter>
+      </I18nProvider>
+    </AppSettingsProvider>
+  );
 }
 
-describe("EditorPage actions integration", () => {
+describe("SettingsPage actions integration", () => {
   it("renders Import button in title bar", () => {
-    renderWithProviders(<EditorPage />);
+    renderWithProviders();
 
     expect(screen.getByText("Import")).toBeInTheDocument();
   });
 
   it("renders Export button in title bar", () => {
-    renderWithProviders(<EditorPage />);
+    renderWithProviders();
 
     expect(screen.getByText("Export")).toBeInTheDocument();
   });
 
   it("renders Copy button in title bar", () => {
-    renderWithProviders(<EditorPage />);
+    renderWithProviders();
 
     expect(screen.getByTitle("Copy")).toBeInTheDocument();
   });
 
   it("renders Preview button in title bar", () => {
-    renderWithProviders(<EditorPage />);
+    renderWithProviders();
 
     expect(screen.getByTitle("Preview")).toBeInTheDocument();
   });

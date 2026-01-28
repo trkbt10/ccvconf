@@ -18,7 +18,9 @@ export function ContentArea({ title, children, actions, rightPanel }: ContentAre
     <div className={styles.content}>
       <TitleBar title={title} actions={actions} />
       <div className={styles.mainArea}>
-        <div className={styles.body}>{children}</div>
+        <div className={styles.body} style={{ viewTransitionName: "settings-body" }}>
+          {children}
+        </div>
         {rightPanel && <div className={styles.rightPanel}>{rightPanel}</div>}
       </div>
     </div>

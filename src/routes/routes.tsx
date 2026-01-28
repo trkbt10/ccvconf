@@ -1,11 +1,11 @@
 /**
  * ルート定義 - HashRouter + Outlet による階層構造
+ * カテゴリはURLパラメータで管理し、view-transitionで遷移アニメーション
  */
 
-import type { RouteObject } from "react-router";
+import { Navigate, type RouteObject } from "react-router";
 import { RootLayout } from "./RootLayout.tsx";
-import { HomePage } from "@/pages/home/index.ts";
-import { EditorPage } from "@/pages/editor/index.ts";
+import { SettingsPage } from "@/pages/settings/SettingsPage.tsx";
 
 export const routes: RouteObject[] = [
   {
@@ -14,11 +14,11 @@ export const routes: RouteObject[] = [
     children: [
       {
         index: true,
-        element: <HomePage />,
+        element: <Navigate to="/general" replace />,
       },
       {
-        path: "editor",
-        element: <EditorPage />,
+        path: ":category",
+        element: <SettingsPage />,
       },
     ],
   },

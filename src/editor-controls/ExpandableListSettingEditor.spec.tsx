@@ -4,13 +4,16 @@ import userEvent from "@testing-library/user-event";
 import { ExpandableListSettingEditor } from "./ExpandableListSettingEditor";
 import { SettingsProvider } from "@/settings-state/settings-context";
 import { I18nProvider } from "@/i18n/index";
+import { AppSettingsProvider } from "@/app-settings/index";
 import type { SettingDefinition } from "@/settings-schema/setting-definition";
 
 function renderWithProviders(ui: React.ReactElement) {
   return render(
-    <I18nProvider>
-      <SettingsProvider>{ui}</SettingsProvider>
-    </I18nProvider>
+    <AppSettingsProvider>
+      <I18nProvider>
+        <SettingsProvider>{ui}</SettingsProvider>
+      </I18nProvider>
+    </AppSettingsProvider>
   );
 }
 

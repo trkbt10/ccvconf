@@ -250,4 +250,18 @@ describe("RichSelect", () => {
       expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     });
   });
+
+  describe("unknown values", () => {
+    it("displays unknown value as label", () => {
+      render(<RichSelect id="test" value="mcp__typescript-tools" options={TEST_OPTIONS} onChange={vi.fn()} />);
+
+      expect(screen.getByRole("combobox")).toHaveTextContent("mcp__typescript-tools");
+    });
+
+    it("displays NotebookRead as label when not in options", () => {
+      render(<RichSelect id="test" value="NotebookRead" options={TEST_OPTIONS} onChange={vi.fn()} />);
+
+      expect(screen.getByRole("combobox")).toHaveTextContent("NotebookRead");
+    });
+  });
 });
