@@ -105,4 +105,8 @@
   /* List Editor */
   --list-item-height: 44px;
   --list-input-height: 36px;
+
+  /* Settings Editor */
+  --control-width: 200px;
+  --setting-row-height: 56px;
 }

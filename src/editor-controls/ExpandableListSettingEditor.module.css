@@ -1,3 +1,10 @@
+/**
+ * ExpandableListSettingEditor スタイル
+ *
+ * 折りたたみ可能なリスト設定用
+ * クリックで展開・折りたたみ
+ */
+
 /* Container */
 .container {
   border-radius: var(--radius-md);
@@ -6,18 +13,18 @@
 
 .container.expanded {
   background-color: var(--color-bg-item);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
-/* Header - clickable to expand/collapse */
+/* Header - clickable */
 .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: var(--space-4);
+  align-items: center;
   width: 100%;
-  padding: var(--space-2) var(--space-3);
-  min-height: calc(var(--input-height) + var(--space-4));
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--setting-row-height, 56px);
   border: none;
   border-radius: var(--radius-md);
   background: transparent;
@@ -34,36 +41,29 @@
   background-color: var(--color-bg-item-hover);
 }
 
-/* Left side: info area */
+/* Left side: info */
 .info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.titleRow {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-width: 0;
 }
 
-.title {
-  font-size: var(--font-size-sm);
+.label {
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
-  flex-shrink: 0;
+  line-height: var(--line-height-tight);
 }
 
-.container.expanded .title {
+.container.expanded .label {
   color: var(--color-text-primary);
 }
 
 .description {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -71,22 +71,31 @@
 
 .key {
   font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
   font-family: var(--font-family-mono);
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
 }
 
-/* Right side: control area */
+.header:hover .key {
+  opacity: 1;
+}
+
+/* Right side: control */
 .control {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   flex-shrink: 0;
 }
 
 .summary {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
   font-family: var(--font-family-mono);
+  color: var(--color-text-tertiary);
+  padding: var(--space-1) var(--space-2);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
 }
 
 /* Expand icon */
@@ -102,7 +111,5 @@
 
 /* Content area */
 .content {
-  padding: var(--space-2) var(--space-3) var(--space-3);
-  border-top: 1px solid var(--color-border-light);
-  margin: 0 var(--space-1);
+  padding: 0 var(--space-4) var(--space-4);
 }

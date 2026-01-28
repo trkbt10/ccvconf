@@ -43,11 +43,9 @@ export function ExpandableListSettingEditor({ definition }: ExpandableListSettin
     <div className={`${styles.container} ${isExpanded ? styles.expanded : ""}`}>
       <button type="button" className={styles.header} onClick={() => setIsExpanded(!isExpanded)}>
         <div className={styles.info}>
-          <div className={styles.titleRow}>
-            <span className={styles.title}>{translation.label}</span>
-            <span className={styles.description}>{translation.description}</span>
-          </div>
-          <span className={styles.key}>{definition.key}</span>
+          <span className={styles.label}>{translation.label}</span>
+          <span className={styles.description}>{translation.description}</span>
+          <code className={styles.key}>{definition.key}</code>
         </div>
         <div className={styles.control}>
           <span className={styles.summary}>{summary}</span>

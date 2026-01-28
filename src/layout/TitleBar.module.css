@@ -1,7 +1,7 @@
 .titleBar {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  justify-content: space-between;
   height: var(--titlebar-height);
   padding: 0 var(--space-4);
   background-color: var(--color-bg-content);
@@ -9,11 +9,23 @@
   user-select: none;
 }
 
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
 .trafficLights {
   display: flex;
   align-items: center;
   gap: 8px;
   padding-left: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .light {

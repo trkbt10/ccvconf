@@ -5,7 +5,23 @@
   min-width: 0;
 }
 
+.mainArea {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
 .body {
   flex: 1;
   overflow-y: auto;
+  min-width: 0;
+}
+
+.rightPanel {
+  width: 320px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--color-border-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }

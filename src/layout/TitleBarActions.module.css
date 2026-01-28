@@ -1,0 +1,49 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.actionButton:hover:not(:disabled) {
+  background-color: var(--color-bg-item);
+  color: var(--color-text-primary);
+}
+
+.actionButton:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.actionButton.active {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.actionButton.active:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--color-border);
+  margin: 0 var(--space-1);
+}

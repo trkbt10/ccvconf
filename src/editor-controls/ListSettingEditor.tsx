@@ -9,7 +9,6 @@ import type { SettingDefinition } from "@/settings-schema/setting-definition.ts"
 import { useSettingValue, useSetSettingValue } from "@/settings-state/use-settings.ts";
 import type { SettingsJsonValue } from "@/settings-state/settings-document.ts";
 import { useSettingTranslation } from "@/i18n/index.ts";
-import { Label, Text, Code } from "@/components/typography/index.ts";
 import {
   StringListEditor,
   KeyValueListEditor,
@@ -38,15 +37,9 @@ export function ListSettingEditor({ definition }: ListSettingEditorProps) {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <Label size="sm" weight="medium" className={styles.title}>
-          {translation.label}
-        </Label>
-        <Text size="xs" color="secondary" as="span" className={styles.description}>
-          {translation.description}
-        </Text>
-        <Code size="xs" className={styles.key}>
-          {definition.key}
-        </Code>
+        <span className={styles.title}>{translation.label}</span>
+        <span className={styles.description}>{translation.description}</span>
+        <code className={styles.key}>{definition.key}</code>
       </div>
       <div className={styles.content}>
         <ListContent

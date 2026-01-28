@@ -9,13 +9,18 @@ import styles from "./ContentArea.module.css";
 type ContentAreaProps = {
   title: string;
   children: ReactNode;
+  actions?: ReactNode;
+  rightPanel?: ReactNode;
 };
 
-export function ContentArea({ title, children }: ContentAreaProps) {
+export function ContentArea({ title, children, actions, rightPanel }: ContentAreaProps) {
   return (
     <div className={styles.content}>
-      <TitleBar title={title} />
-      <div className={styles.body}>{children}</div>
+      <TitleBar title={title} actions={actions} />
+      <div className={styles.mainArea}>
+        <div className={styles.body}>{children}</div>
+        {rightPanel && <div className={styles.rightPanel}>{rightPanel}</div>}
+      </div>
     </div>
   );
 }
