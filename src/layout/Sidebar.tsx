@@ -9,6 +9,7 @@ import { getSortedCategories, type SettingCategory } from "@/settings-schema/cat
 import { useCategoryTranslation } from "@/i18n/index.ts";
 import { Heading, Text } from "@/components/typography/index.ts";
 import { AppSettingsPopover } from "@/app-settings/index.ts";
+import { CrabLogo } from "@/components/CrabLogo.tsx";
 import styles from "./Sidebar.module.css";
 
 type SidebarProps = {
@@ -45,21 +46,7 @@ export function Sidebar({ activeCategory }: SidebarProps) {
     <aside className={styles.sidebar}>
       <div className={styles.brand}>
         <div className={styles.logo}>
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
-            <path
-              d="M8 16C8 11.58 11.58 8 16 8V12C13.79 12 12 13.79 12 16C12 18.21 13.79 20 16 20V24C11.58 24 8 20.42 8 16Z"
-              fill="white"
-            />
-            <path d="M16 8C20.42 8 24 11.58 24 16H20C20 13.79 18.21 12 16 12V8Z" fill="white" fillOpacity="0.6" />
-            <path d="M24 16C24 20.42 20.42 24 16 24V20C18.21 20 20 18.21 20 16H24Z" fill="white" fillOpacity="0.6" />
-            <defs>
-              <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
-                <stop stopColor="#d97706" />
-                <stop offset="1" stopColor="#ea580c" />
-              </linearGradient>
-            </defs>
-          </svg>
+          <CrabLogo size={32} />
         </div>
         <div className={styles.brandText}>
           <Heading level={1} size="md" weight="semibold" as="span" className={styles.brandName}>

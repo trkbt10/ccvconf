@@ -32,4 +32,18 @@ export const hooksSettings = {
     example: "true",
     docUrl: "https://code.claude.com/docs/en/settings#hook-configuration",
   }),
+
+  allowManagedHooksOnly: defineSetting({
+    key: "allowManagedHooksOnly",
+    label: "Allow Managed Hooks Only",
+    description: "管理者が定義したフックのみを許可します。ユーザーやプロジェクトレベルのフックを無効化します。",
+    valueType: {
+      kind: "boolean",
+      default: false,
+    },
+    category: "hooks",
+    scopes: ["managed"],
+    example: "true",
+    docUrl: "https://code.claude.com/docs/en/settings#hook-configuration",
+  }),
 } as const;

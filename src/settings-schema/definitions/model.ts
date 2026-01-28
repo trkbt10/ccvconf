@@ -34,4 +34,32 @@ export const modelSettings = {
     example: '"/bin/generate_temp_api_key.sh"',
     docUrl: "https://code.claude.com/docs/en/settings#available-settings",
   }),
+
+  forceLoginMethod: defineSetting({
+    key: "forceLoginMethod",
+    label: "Force Login Method",
+    description: "ログイン方法を強制します。claudeai（Claude.ai）または console（Anthropic Console）を指定します。",
+    valueType: {
+      kind: "enum",
+      options: ["claudeai", "console"],
+    },
+    category: "model",
+    scopes: ["managed"],
+    example: '"claudeai"',
+    docUrl: "https://code.claude.com/docs/en/settings#available-settings",
+  }),
+
+  forceLoginOrgUUID: defineSetting({
+    key: "forceLoginOrgUUID",
+    label: "Force Login Org UUID",
+    description: "ログイン時に使用する組織UUIDを強制します。",
+    valueType: {
+      kind: "string",
+      placeholder: "org-uuid-here",
+    },
+    category: "model",
+    scopes: ["managed"],
+    example: '"12345678-1234-1234-1234-123456789abc"',
+    docUrl: "https://code.claude.com/docs/en/settings#available-settings",
+  }),
 } as const;
